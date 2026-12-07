@@ -1,11 +1,12 @@
 name: Marketing email digest
 
 on:
-  schedule:
-    # Weekdays at 05:45 UTC -> lands by ~7am UK time year-round (06:45
-    # BST in summer, 05:45 GMT in winter; cron doesn't auto-adjust for
-    # daylight saving, so this is deliberately early enough to cover both).
-    - cron: "45 5 * * 1-5"
+  # No `schedule:` trigger here on purpose: GitHub's own cron delivery for
+  # this repo became unreliable (runs drifting hours late, sometimes by
+  # most of a day) rather than firing at the configured 05:45 UTC. Timing
+  # is instead driven externally by a Claude Code Remote Routine that
+  # calls the GitHub API to dispatch this workflow at exactly 05:45 UTC
+  # on weekdays, landing by ~7am UK time year-round.
   workflow_dispatch: {}
 
 permissions:
