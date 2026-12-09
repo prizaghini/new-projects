@@ -189,10 +189,16 @@ function renderPortfolio(category) {
     const thumb = resolveThumb(item);
     const platformLabel = PLATFORM_LABELS[item.platform] || "";
     const isVideo = !!item.videoUrl;
+    // "Other" platform items with no uploaded video are plain photos, not
+    // vertical social video content — show them at their natural photo
+    // shape instead of forcing the 9:16 ratio built for TikTok/Reels-style
+    // thumbnails.
+    const isPhoto = item.platform === "other" && !isVideo;
+    const hasLink = !!item.link_url;
     return `
     <a class="portfolio-card" href="${item.link_url || "#"}"
-       ${isVideo ? `data-video-url="${item.videoUrl}" data-start="${item.start_seconds || 0}"` : `target="_blank" rel="noopener"`}>
-      <div class="portfolio-thumb" ${portfolioThumbCursor ? `style="cursor:${portfolioThumbCursor}"` : ""}>
+       ${isVideo ? `data-video-url="${item.videoUrl}" data-start="${item.start_seconds || 0}"` : hasLink ? `target="_blank" rel="noopener"` : `onclick="return false"`}>
+      <div class="portfolio-thumb${isPhoto ? " is-photo" : ""}" ${portfolioThumbCursor ? `style="cursor:${portfolioThumbCursor}"` : ""}>
         ${thumb
           ? `<img src="${thumb}" alt="${item.title}" loading="lazy">`
           : `<div class="portfolio-thumb-placeholder">${platformLabel || "View"}</div>`}
