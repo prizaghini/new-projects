@@ -210,12 +210,14 @@ function renderPortfolio(category) {
     // thumbnails.
     const isPhoto = item.platform === "other" && !isVideo;
     const hasLink = !!item.link_url;
-    // A linkless photo opens full-size in the lightbox instead of doing
-    // nothing — the small card thumbnail otherwise undersells the shot.
-    const photoLightboxAttr = isPhoto && !hasLink && thumb ? `data-photo-url="${thumb}"` : "";
+    // A photo item always opens full-size in the lightbox on click, even
+    // if a link_url happens to be set — a link rarely makes sense for a
+    // standalone portfolio photo, and the small card thumbnail otherwise
+    // undersells the shot either way.
+    const photoLightboxAttr = isPhoto && thumb ? `data-photo-url="${thumb}"` : "";
     return `
-    <a class="portfolio-card" href="${item.link_url || "#"}"
-       ${isVideo ? `data-video-url="${item.videoUrl}" data-start="${item.start_seconds || 0}"` : hasLink ? `target="_blank" rel="noopener"` : photoLightboxAttr || `onclick="return false"`}>
+    <a class="portfolio-card${isPhoto ? " is-photo" : ""}" href="${item.link_url || "#"}"
+       ${isVideo ? `data-video-url="${item.videoUrl}" data-start="${item.start_seconds || 0}"` : photoLightboxAttr || (hasLink ? `target="_blank" rel="noopener"` : `onclick="return false"`)}>
       <div class="portfolio-thumb${isPhoto ? " is-photo" : ""}" ${portfolioThumbCursor ? `style="cursor:${portfolioThumbCursor}"` : ""}>
         ${thumb
           ? `<img src="${thumb}" alt="${item.title}" loading="lazy">`
