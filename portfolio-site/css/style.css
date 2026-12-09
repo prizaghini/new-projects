@@ -250,7 +250,7 @@ a.case-card:hover { border-color: var(--accent); }
 /* Photo items get a noticeably bigger card than the 240px video thumbnails
    — full native pixel size isn't practical in a grid, but this shows the
    shot at a size that actually does it justice. */
-.portfolio-card.is-photo { flex-basis: 380px; }
+.portfolio-card.is-photo { flex-basis: min(600px, 85vw); }
 .portfolio-thumb {
   position: relative; aspect-ratio: 9/16; border-radius: 10px; background: var(--bg-alt); border: 1px solid var(--line); overflow: hidden;
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='16' fill='%23111111'/%3E%3Cpath d='M14 11 L26 18 L14 25 Z' fill='white'/%3E%3C/svg%3E") 18 18, pointer;
