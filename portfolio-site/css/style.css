@@ -272,6 +272,7 @@ a.case-card:hover { border-color: var(--accent); }
 }
 .lightbox.open { display: flex; }
 .lightbox video { max-width: min(720px, 100%); max-height: 85vh; border-radius: 8px; background: #000; }
+.lightbox img { max-width: min(900px, 100%); max-height: 85vh; border-radius: 8px; object-fit: contain; }
 .lightbox-close {
   position: absolute; top: 16px; right: 16px; background: var(--card); color: #16160F; border: 0;
   border-radius: 6px; padding: 9px 13px; font-family: var(--mono); font-size: 0.75rem; cursor: pointer;

@@ -150,11 +150,15 @@ async function loadServices(supabase) {
 function setupVideoLightbox() {
   const box = document.getElementById("video-lightbox");
   const video = document.getElementById("lightbox-video");
+  const image = document.getElementById("lightbox-image");
 
   function close() {
     box.classList.remove("open");
     video.pause();
     video.removeAttribute("src");
+    video.hidden = false;
+    image.hidden = true;
+    image.removeAttribute("src");
   }
   box.querySelector(".lightbox-close").addEventListener("click", close);
   box.addEventListener("click", e => { if (e.target === box) close(); });
@@ -162,6 +166,8 @@ function setupVideoLightbox() {
 
   return {
     open(url, startSeconds) {
+      image.hidden = true;
+      video.hidden = false;
       video.src = url;
       box.classList.add("open");
       const onMeta = () => {
@@ -170,6 +176,15 @@ function setupVideoLightbox() {
         video.removeEventListener("loadedmetadata", onMeta);
       };
       video.addEventListener("loadedmetadata", onMeta);
+    },
+    openImage(url, alt) {
+      video.hidden = true;
+      video.pause();
+      video.removeAttribute("src");
+      image.hidden = false;
+      image.src = url;
+      image.alt = alt || "";
+      box.classList.add("open");
     },
   };
 }
@@ -195,9 +210,12 @@ function renderPortfolio(category) {
     // thumbnails.
     const isPhoto = item.platform === "other" && !isVideo;
     const hasLink = !!item.link_url;
+    // A linkless photo opens full-size in the lightbox instead of doing
+    // nothing — the small card thumbnail otherwise undersells the shot.
+    const photoLightboxAttr = isPhoto && !hasLink && thumb ? `data-photo-url="${thumb}"` : "";
     return `
     <a class="portfolio-card" href="${item.link_url || "#"}"
-       ${isVideo ? `data-video-url="${item.videoUrl}" data-start="${item.start_seconds || 0}"` : hasLink ? `target="_blank" rel="noopener"` : `onclick="return false"`}>
+       ${isVideo ? `data-video-url="${item.videoUrl}" data-start="${item.start_seconds || 0}"` : hasLink ? `target="_blank" rel="noopener"` : photoLightboxAttr || `onclick="return false"`}>
       <div class="portfolio-thumb${isPhoto ? " is-photo" : ""}" ${portfolioThumbCursor ? `style="cursor:${portfolioThumbCursor}"` : ""}>
         ${thumb
           ? `<img src="${thumb}" alt="${item.title}" loading="lazy">`
@@ -213,6 +231,13 @@ function renderPortfolio(category) {
     card.addEventListener("click", e => {
       e.preventDefault();
       videoLightbox.open(card.dataset.videoUrl, parseFloat(card.dataset.start) || 0);
+    });
+  });
+
+  track.querySelectorAll("[data-photo-url]").forEach(card => {
+    card.addEventListener("click", e => {
+      e.preventDefault();
+      videoLightbox.openImage(card.dataset.photoUrl, card.querySelector("img")?.alt);
     });
   });
 }
