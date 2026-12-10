@@ -7,3 +7,10 @@ ferramentas/
 **/.hyperframes/
 **/renders/
 node_modules/
+brutos/
+referencias/
+edicoes/**/seg/
+edicoes/**/base.mp4
+edicoes/**/video_sem_audio.mp4
+edicoes/**/mix.wav
+edicoes/**/hf/assets/
