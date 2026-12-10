@@ -18,12 +18,12 @@ SHOTS = [
     ("24917.mp4",             0.2, 4, "entrada"),
     ("24904.mp4",             2.6, 2, "letreiro-welcome"),
     ("24904.mp4",             6.2, 2, "letreiro-wonderland"),
-    ("24920.mp4",             0.6, 2, "arvore-de-natal"),
+    ("24920.mp4",             2.0, 2, "arvore-de-natal"),
     ("24939.mp4",             3.5, 2, "christmas-market"),
     ("20261204_172542.mp4",   0.0, 2, "circus-bar"),
     ("20261204_172628.mp4",   2.0, 1, "teto-circo"),
     ("20261204_172557.mp4",   0.4, 1, "mestre-picadeiro"),
-    ("20261204_195705.jpg",   0,   2, "lustre-pretzel"),
+    ("24969.jpg",             0,   2, "lustre-pretzel"),
     ("20261204_175215.mp4",   5.0, 1, "jogo-bolas"),
     ("20261204_182017.jpg",   0,   2, "esquis"),
     ("20261204_180507.mp4",   6.5, 2, "quebra-nozes"),
@@ -31,7 +31,7 @@ SHOTS = [
     ("20261204_183339.mp4",   9.0, 1, "palco-roxo"),
     ("20261204_200008.mp4",   4.0, 2, "sax-luz"),
     ("20261204_200138.mp4",   6.5, 2, "bracos-pra-cima"),
-    ("24937.jpg",             0,   2, "brinde"),
+    ("24935.mp4",             2.2, 2, "brinde"),
     ("20261204_200258.jpg",   0,   2, "careta"),
     ("20261204_193344.jpg",   0,   None, "nos-dois"),   # None = até o fim
 ]

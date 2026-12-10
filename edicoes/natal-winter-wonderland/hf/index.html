@@ -67,13 +67,10 @@
         data-start="0" data-duration="22.133" data-track-index="0"></video>
 
       <div id="ph-lustre" class="photo clip" data-start="8.9" data-duration="1.1" data-track-index="3">
-        <img id="img-lustre" src="assets/fotos/20261204_195705.jpg" alt="" />
+        <img id="img-lustre" src="assets/fotos/24969.jpg" alt="" />
       </div>
       <div id="ph-esquis" class="photo clip" data-start="10.567" data-duration="1.1" data-track-index="3">
         <img id="img-esquis" src="assets/fotos/20261204_182017.jpg" alt="" />
-      </div>
-      <div id="ph-brinde" class="photo clip" data-start="16.067" data-duration="1.067" data-track-index="3">
-        <img id="img-brinde" src="assets/fotos/24937.jpg" alt="" />
       </div>
       <div id="ph-careta" class="photo clip" data-start="17.133" data-duration="1.134" data-track-index="3">
         <img id="img-careta" src="assets/fotos/20261204_200258.jpg" alt="" />
@@ -112,17 +109,12 @@
       tl.to("#intro-box", { y: -30, opacity: 0, duration: 0.22, ease: "power2.in" }, 2.08);
 
       // Fotos: cada uma com um movimento próprio
-      // Lustre: começa no alto e desce, com leve giro
-      tl.fromTo("#img-lustre", { scale: 1.5, y: 280, rotation: -2.5, transformOrigin: "50% 20%" },
-        { scale: 1.12, y: -260, rotation: 2, duration: 1.1, ease: "power2.inOut" }, 8.9);
+      // Lustre: começa perto do enfeite pendurado e desce revelando o mercado embaixo
+      tl.fromTo("#img-lustre", { scale: 1.5, y: 150, rotation: -2, transformOrigin: "50% 30%" },
+        { scale: 1.12, y: -120, rotation: 1.5, duration: 1.1, ease: "power2.inOut" }, 8.9);
       // Esquis: zoom rápido para dentro, girando
       tl.fromTo("#img-esquis", { scale: 1.12, x: 20, rotation: -2, transformOrigin: "55% 45%" },
         { scale: 1.38, x: -20, rotation: 4, duration: 1.1, ease: "power3.in" }, 10.567);
-      // Brinde: começa no encontro dos copos e abre até mostrar as duas bebidas; "tim-tim" na batida
-      tl.fromTo("#img-brinde", { scale: 1.75, x: 0, y: 0, rotation: 0, transformOrigin: "33% 36%" },
-        { scale: 1.08, x: 30, y: -30, duration: 0.62, ease: "power3.out" }, 16.067);
-      tl.to("#img-brinde", { scale: 1.14, rotation: -1.5, duration: 0.09, yoyo: true, repeat: 1, ease: "power2.out" }, 16.067 + beat);
-      tl.to("#img-brinde", { scale: 1.12, duration: 0.25, ease: "sine.out" }, 16.067 + beat + 0.2);
       // Careta: aproxima devagar e dá um "punch-in" cômico no rosto com tremidinha
       tl.fromTo("#img-careta", { scale: 1.0, rotation: 0, transformOrigin: "28% 48%" },
         { scale: 1.08, duration: 0.5, ease: "sine.out" }, 17.133);
