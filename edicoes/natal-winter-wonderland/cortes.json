@@ -39,40 +39,34 @@
    "dur": 1.1
   },
   {
-   "shot": "fine-wines",
-   "src": "20261204_172542.mp4",
+   "shot": "teto-circo",
+   "src": "20261204_172628.mp4",
    "start": 7.8,
    "dur": 0.533
   },
   {
-   "shot": "teto-circo",
-   "src": "20261204_172628.mp4",
-   "start": 8.333,
-   "dur": 0.567
-  },
-  {
    "shot": "mestre-picadeiro",
    "src": "20261204_172557.mp4",
-   "start": 8.9,
+   "start": 8.333,
    "dur": 0.567
   },
   {
    "shot": "lustre-pretzel",
    "src": "20261204_195705.jpg",
-   "start": 9.467,
+   "start": 8.9,
    "dur": 1.1
   },
   {
    "shot": "jogo-bolas",
    "src": "20261204_175215.mp4",
-   "start": 10.567,
+   "start": 10.0,
    "dur": 0.567
   },
   {
    "shot": "esquis",
    "src": "20261204_182017.jpg",
-   "start": 11.133,
-   "dur": 0.533
+   "start": 10.567,
+   "dur": 1.1
   },
   {
    "shot": "quebra-nozes",
@@ -81,40 +75,34 @@
    "dur": 1.133
   },
   {
-   "shot": "quebra-nozes-verde",
-   "src": "20261204_180507.mp4",
+   "shot": "plateia",
+   "src": "20261204_183008.mp4",
    "start": 12.8,
    "dur": 0.533
   },
   {
-   "shot": "plateia",
-   "src": "20261204_183008.mp4",
+   "shot": "palco-roxo",
+   "src": "20261204_183339.mp4",
    "start": 13.333,
    "dur": 0.567
   },
   {
-   "shot": "palco-roxo",
-   "src": "20261204_183339.mp4",
-   "start": 13.9,
-   "dur": 0.533
-  },
-  {
    "shot": "sax-luz",
    "src": "20261204_200008.mp4",
-   "start": 14.433,
+   "start": 13.9,
    "dur": 1.067
   },
   {
    "shot": "bracos-pra-cima",
    "src": "20261204_200138.mp4",
-   "start": 15.5,
+   "start": 14.967,
    "dur": 1.1
   },
   {
    "shot": "brinde",
    "src": "24937.jpg",
-   "start": 16.6,
-   "dur": 0.533
+   "start": 16.067,
+   "dur": 1.067
   },
   {
    "shot": "careta",
