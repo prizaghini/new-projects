@@ -41,6 +41,11 @@ def is_hlg(path):
     r = subprocess.run(["ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=color_transfer",
                         "-of","csv=p=0",path], capture_output=True, text=True)
     return "arib-std-b67" in r.stdout
+# Variante sem a foto da careta: VARIANTE=sem-careta python3 montar_base.py
+VARIANTE = os.environ.get("VARIANTE", "")
+if VARIANTE == "sem-careta":
+    SHOTS = [x for x in SHOTS if x[3] != "careta"]
+    SHOTS = [(x[0], x[1], 3, *x[3:]) if x[3] in ("bracos-pra-cima", "brinde") else x for x in SHOTS]
 os.makedirs("seg", exist_ok=True)
 k = 0; t = 0.0; cuts = []; files = []
 for i, (src, ss, nb, label, *extra) in enumerate(SHOTS):
@@ -68,6 +73,7 @@ for i, (src, ss, nb, label, *extra) in enumerate(SHOTS):
     files.append(out)
 with open("seg/list.txt","w") as fh:
     fh.writelines(f"file '{os.path.basename(f)}'\n" for f in files)
-subprocess.run(["ffmpeg","-v","error","-y","-f","concat","-i","seg/list.txt","-c","copy","base.mp4"],check=True)
-json.dump({"music_start":MUSIC_START,"total":round(round((BEATS[k]-MUSIC_START)*FPS)/FPS,3),"cuts":cuts},open("cortes.json","w"),indent=1)
+BASE = "base_sem_careta.mp4" if VARIANTE == "sem-careta" else "base.mp4"
+subprocess.run(["ffmpeg","-v","error","-y","-f","concat","-i","seg/list.txt","-c","copy",BASE],check=True)
+json.dump({"music_start":MUSIC_START,"total":round(round((BEATS[k]-MUSIC_START)*FPS)/FPS,3),"cuts":cuts},open("cortes_sem_careta.json" if VARIANTE == "sem-careta" else "cortes.json","w"),indent=1)
 print(json.dumps(cuts[-1]), "total", BEATS[k]-MUSIC_START)

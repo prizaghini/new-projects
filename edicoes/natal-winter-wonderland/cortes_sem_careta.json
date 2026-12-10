@@ -1,0 +1,108 @@
+{
+ "music_start": 0.0,
+ "total": 22.167,
+ "cuts": [
+  {
+   "shot": "entrada",
+   "src": "25871.mp4",
+   "start": 0.0,
+   "dur": 2.333
+  },
+  {
+   "shot": "letreiro-welcome",
+   "src": "24904.mp4",
+   "start": 2.333,
+   "dur": 1.1
+  },
+  {
+   "shot": "letreiro-wonderland",
+   "src": "24904.mp4",
+   "start": 3.433,
+   "dur": 1.1
+  },
+  {
+   "shot": "arvore-de-natal",
+   "src": "24920.mp4",
+   "start": 4.533,
+   "dur": 1.1
+  },
+  {
+   "shot": "christmas-market",
+   "src": "24939.mp4",
+   "start": 5.633,
+   "dur": 1.067
+  },
+  {
+   "shot": "circus-bar",
+   "src": "20261204_172542.mp4",
+   "start": 6.7,
+   "dur": 1.1
+  },
+  {
+   "shot": "teto-circo",
+   "src": "20261204_172628.mp4",
+   "start": 7.8,
+   "dur": 0.533
+  },
+  {
+   "shot": "mestre-picadeiro",
+   "src": "20261204_172557.mp4",
+   "start": 8.333,
+   "dur": 0.567
+  },
+  {
+   "shot": "jogo-bolas",
+   "src": "25870.mp4",
+   "start": 8.9,
+   "dur": 1.1
+  },
+  {
+   "shot": "comida",
+   "src": "24930.mp4",
+   "start": 10.0,
+   "dur": 1.133
+  },
+  {
+   "shot": "quebra-nozes",
+   "src": "20261204_180507.mp4",
+   "start": 11.133,
+   "dur": 1.1
+  },
+  {
+   "shot": "plateia",
+   "src": "20261204_183008.mp4",
+   "start": 12.233,
+   "dur": 0.567
+  },
+  {
+   "shot": "palco-roxo",
+   "src": "20261204_183339.mp4",
+   "start": 12.8,
+   "dur": 1.1
+  },
+  {
+   "shot": "sax-luz",
+   "src": "20261204_200008.mp4",
+   "start": 13.9,
+   "dur": 1.067
+  },
+  {
+   "shot": "bracos-pra-cima",
+   "src": "20261204_200138.mp4",
+   "start": 14.967,
+   "dur": 1.633
+  },
+  {
+   "shot": "brinde",
+   "src": "24935.mp4",
+   "start": 16.6,
+   "dur": 1.667
+  },
+  {
+   "shot": "nos-dois",
+   "src": "20261204_193344.jpg",
+   "start": 18.267,
+   "dur": 3.9
+  }
+ ]
+}
