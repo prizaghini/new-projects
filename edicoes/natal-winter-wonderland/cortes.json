@@ -51,34 +51,34 @@
    "dur": 0.567
   },
   {
-   "shot": "lustre-pretzel",
-   "src": "24969.jpg",
+   "shot": "jogo-bolas",
+   "src": "25870.mp4",
    "start": 8.9,
    "dur": 1.1
   },
   {
-   "shot": "jogo-bolas",
-   "src": "25870.mp4",
+   "shot": "esquis",
+   "src": "20261204_182017.jpg",
    "start": 10.0,
    "dur": 1.133
   },
   {
-   "shot": "esquis",
-   "src": "20261204_182017.jpg",
-   "start": 11.133,
-   "dur": 1.1
-  },
-  {
    "shot": "quebra-nozes",
    "src": "20261204_180507.mp4",
-   "start": 12.233,
+   "start": 11.133,
    "dur": 1.1
   },
   {
    "shot": "plateia",
    "src": "20261204_183008.mp4",
-   "start": 13.333,
+   "start": 12.233,
    "dur": 0.567
+  },
+  {
+   "shot": "palco-roxo",
+   "src": "20261204_183339.mp4",
+   "start": 12.8,
+   "dur": 1.1
   },
   {
    "shot": "sax-luz",
