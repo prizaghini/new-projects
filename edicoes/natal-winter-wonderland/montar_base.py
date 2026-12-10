@@ -33,7 +33,7 @@ SHOTS = [
     ("24935.mp4",             2.2, 2, "brinde"),
     ("20261204_200258.jpg",   0,   2, "careta"),
     ("25062.png",             0,   2, "drone"),
-    ("20261204_193344.jpg",   0,   None, "nos-dois"),   # None = até o fim
+    ("./fotos_tratadas/20261204_193344_grade.jpg", 0, None, "nos-dois"),   # None = até o fim
 ]
 # Clipes gravados em HDR (HLG) são convertidos para SDR BT.709 (compatível com qualquer celular/app)
 TONEMAP = ("zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=200,format=gbrpf32le,"
@@ -56,11 +56,11 @@ for i, (src, ss, nb, label, *extra) in enumerate(SHOTS):
     f0, f1 = round(t0 * FPS), round(t1 * FPS); n = f1 - f0
     k += nb
     out = f"seg/{i:02d}_{label}.mp4"
-    grade = "eq=saturation=1.12:contrast=1.04"
+    grade = "null" if src.startswith("./") else "eq=saturation=1.12:contrast=1.04"  # foto já tratada: sem grade extra
     if src.endswith((".jpg", ".png")):
         vf = (f"scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,zoompan=z='1+0.06*on/{n}':x='iw/2-(iw/zoom/2)':"
               f"y='ih/2-(ih/zoom/2)':d={n}:s=1080x1920:fps={FPS},{grade},format=yuv420p")
-        cmd = ["ffmpeg","-v","error","-y","-loop","1","-i",B+src,"-vf",vf,"-frames:v",str(n),out]
+        cmd = ["ffmpeg","-v","error","-y","-loop","1","-i",(src if src.startswith("./") else B+src),"-vf",vf,"-frames:v",str(n),out]
     else:
         freeze = ""
         if "freeze_at" in opts:   # congela um quadro (ex.: braços abertos) por um tempo, depois segue

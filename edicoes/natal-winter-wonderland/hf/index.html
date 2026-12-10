@@ -93,6 +93,7 @@
       <div id="f3" class="flash clip" data-start="12.133" data-duration="0.3" data-track-index="2"></div>
       <div id="f4" class="flash clip" data-start="18.167" data-duration="0.3" data-track-index="2"></div>
 
+      <div id="fade-out" class="clip" data-start="21.2" data-duration="0.933" data-track-index="5" style="background:#000;opacity:0;z-index:50"></div>
       <div id="outro" class="clip" data-start="19.367" data-duration="2.766" data-track-index="1" data-track-kind="graphics">
         <div id="o-shade"></div>
         <div id="outro-box">
@@ -138,6 +139,7 @@
 
       // Cartão final
       tl.fromTo("#o-place", { y: -50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.5)" }, 19.367);
+      tl.fromTo("#fade-out", { opacity: 0 }, { opacity: 1, duration: 0.85, ease: "power1.in" }, 21.2);
       tl.fromTo("#o-shade", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 19.367);
       tl.fromTo("#o-date", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 19.924);
       tl.to("#o-date", { scale: 1.06, duration: beat / 2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 20.481);
