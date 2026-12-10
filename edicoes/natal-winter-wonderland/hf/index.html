@@ -7,7 +7,8 @@
     <style>
       :root {
         --cream: #fff4e0;
-        --red: #e63946;
+        --red: #E78FD3;
+        --grad: linear-gradient(90deg, #7F7DF0 0%, #DC8ADA 100%);
         --ink: #1a1020;
         --font-display: "Montserrat";
       }
@@ -23,7 +24,7 @@
         display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
       }
       #kicker {
-        background: var(--red); color: var(--cream);
+        background: var(--grad); color: #fff; text-shadow: 0 1px 6px rgba(40,20,80,0.45);
         font-size: 40px; font-weight: 700; letter-spacing: 0.14em;
         padding: 10px 22px 10px 24px; border-radius: 6px;
       }
@@ -33,7 +34,7 @@
       }
       #w-winter { font-size: 92px; }
       #w-wonder { font-size: 92px; color: var(--cream); }
-      #underline { width: 0; height: 12px; border-radius: 6px; background: var(--red); margin-top: 8px; }
+      #underline { width: 0; height: 12px; border-radius: 6px; background: var(--grad); margin-top: 8px; }
 
       /* Fotos com movimento próprio (cobrem o trecho da foto no base.mp4) */
       .photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
@@ -59,7 +60,7 @@
         text-shadow: 0 6px 28px rgba(10, 4, 20, 0.7);
       }
       #o-date {
-        background: var(--red); color: var(--cream);
+        background: var(--grad); color: #fff; text-shadow: 0 1px 6px rgba(40,20,80,0.45);
         font-size: 30px; font-weight: 700; letter-spacing: 0.1em;
         padding: 8px 20px; border-radius: 6px;
       }
