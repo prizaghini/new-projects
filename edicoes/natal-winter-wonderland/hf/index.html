@@ -69,7 +69,7 @@
       <div id="ph-lustre" class="photo clip" data-start="8.9" data-duration="1.1" data-track-index="3">
         <img id="img-lustre" src="assets/fotos/24969.jpg" alt="" />
       </div>
-      <div id="ph-esquis" class="photo clip" data-start="10.567" data-duration="1.1" data-track-index="3">
+      <div id="ph-esquis" class="photo clip" data-start="11.133" data-duration="1.1" data-track-index="3">
         <img id="img-esquis" src="assets/fotos/20261204_182017.jpg" alt="" />
       </div>
       <div id="ph-careta" class="photo clip" data-start="17.133" data-duration="1.134" data-track-index="3">
@@ -87,7 +87,7 @@
 
       <div id="f1" class="flash clip" data-start="2.233" data-duration="0.3" data-track-index="2"></div>
       <div id="f2" class="flash clip" data-start="6.6" data-duration="0.3" data-track-index="2"></div>
-      <div id="f3" class="flash clip" data-start="12.7" data-duration="0.3" data-track-index="2"></div>
+      <div id="f3" class="flash clip" data-start="13.233" data-duration="0.3" data-track-index="2"></div>
       <div id="f4" class="flash clip" data-start="18.167" data-duration="0.3" data-track-index="2"></div>
 
       <div id="outro" class="clip" data-start="18.267" data-duration="3.866" data-track-index="1" data-track-kind="graphics">
@@ -114,7 +114,7 @@
         { scale: 1.12, y: -120, rotation: 1.5, duration: 1.1, ease: "power2.inOut" }, 8.9);
       // Esquis: zoom rápido para dentro, girando
       tl.fromTo("#img-esquis", { scale: 1.12, x: 20, rotation: -2, transformOrigin: "55% 45%" },
-        { scale: 1.38, x: -20, rotation: 4, duration: 1.1, ease: "power3.in" }, 10.567);
+        { scale: 1.38, x: -20, rotation: 4, duration: 1.1, ease: "power3.in" }, 11.133);
       // Careta: aproxima devagar e dá um "punch-in" cômico no rosto com tremidinha
       tl.fromTo("#img-careta", { scale: 1.0, rotation: 0, transformOrigin: "28% 48%" },
         { scale: 1.08, duration: 0.5, ease: "sine.out" }, 17.133);
@@ -124,7 +124,7 @@
 
       // Flashes curtos de luz nas viradas de bloco
       ["#f1", "#f2", "#f3", "#f4"].forEach((id) => {
-        const s = { "#f1": 2.233, "#f2": 6.6, "#f3": 12.7, "#f4": 18.167 }[id];
+        const s = { "#f1": 2.233, "#f2": 6.6, "#f3": 13.233, "#f4": 18.167 }[id];
         tl.fromTo(id, { opacity: 0 }, { opacity: 0.85, duration: 0.1, ease: "power1.out" }, s);
         tl.to(id, { opacity: 0, duration: 0.18, ease: "power2.in" }, s + 0.1);
       });
