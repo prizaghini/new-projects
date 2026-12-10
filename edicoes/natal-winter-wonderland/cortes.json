@@ -1,138 +1,138 @@
 {
- "music_start": 10.31,
- "total": 21.167,
+ "music_start": 0.0,
+ "total": 21.0,
  "cuts": [
   {
    "shot": "entrada",
    "src": "24917.mp4",
    "start": 0.0,
-   "dur": 2.3
+   "dur": 2.0
   },
   {
    "shot": "letreiro-welcome",
    "src": "24904.mp4",
-   "start": 2.3,
-   "dur": 1.133
+   "start": 2.0,
+   "dur": 1.0
   },
   {
    "shot": "letreiro-wonderland",
    "src": "24904.mp4",
-   "start": 3.433,
-   "dur": 1.167
+   "start": 3.0,
+   "dur": 1.0
   },
   {
    "shot": "arvore-bar",
    "src": "20261204_171801.mp4",
-   "start": 4.6,
-   "dur": 1.133
+   "start": 4.0,
+   "dur": 1.0
   },
   {
    "shot": "circus-bar",
    "src": "20261204_172542.mp4",
-   "start": 5.733,
-   "dur": 1.2
+   "start": 5.0,
+   "dur": 1.0
   },
   {
    "shot": "fine-wines",
    "src": "20261204_172542.mp4",
-   "start": 6.933,
-   "dur": 0.633
+   "start": 6.0,
+   "dur": 0.5
   },
   {
    "shot": "teto-circo",
    "src": "20261204_172628.mp4",
-   "start": 7.567,
-   "dur": 0.433
+   "start": 6.5,
+   "dur": 0.5
   },
   {
    "shot": "mestre-picadeiro",
    "src": "20261204_172557.mp4",
-   "start": 8.0,
-   "dur": 0.6
+   "start": 7.0,
+   "dur": 0.5
   },
   {
    "shot": "crianca",
    "src": "20261204_172557.mp4",
-   "start": 8.6,
-   "dur": 0.533
+   "start": 7.5,
+   "dur": 0.5
   },
   {
    "shot": "lustre-pretzel",
    "src": "20261204_195705.jpg",
-   "start": 9.133,
-   "dur": 1.167
+   "start": 8.0,
+   "dur": 1.0
   },
   {
    "shot": "jogo-bolas",
    "src": "20261204_175215.mp4",
-   "start": 10.3,
-   "dur": 0.567
+   "start": 9.0,
+   "dur": 0.5
   },
   {
    "shot": "esquis",
    "src": "20261204_182017.jpg",
-   "start": 10.867,
-   "dur": 0.567
+   "start": 9.5,
+   "dur": 0.5
   },
   {
    "shot": "quebra-nozes",
    "src": "20261204_180507.mp4",
-   "start": 11.433,
-   "dur": 1.167
+   "start": 10.0,
+   "dur": 1.0
   },
   {
    "shot": "quebra-nozes-verde",
    "src": "20261204_180507.mp4",
-   "start": 12.6,
-   "dur": 0.567
+   "start": 11.0,
+   "dur": 0.5
   },
   {
    "shot": "plateia",
    "src": "20261204_183008.mp4",
-   "start": 13.167,
-   "dur": 0.567
+   "start": 11.5,
+   "dur": 0.5
   },
   {
    "shot": "palco-roxo",
    "src": "20261204_183339.mp4",
-   "start": 13.733,
-   "dur": 0.567
+   "start": 12.0,
+   "dur": 0.5
   },
   {
    "shot": "plateia-luzes",
    "src": "20261204_183008.mp4",
-   "start": 14.3,
-   "dur": 0.6
+   "start": 12.5,
+   "dur": 0.5
   },
   {
    "shot": "sax-luz",
    "src": "20261204_200008.mp4",
-   "start": 14.9,
-   "dur": 1.133
+   "start": 13.0,
+   "dur": 1.0
   },
   {
    "shot": "sax-fumaca",
    "src": "20261204_200008.mp4",
-   "start": 16.033,
-   "dur": 0.533
+   "start": 14.0,
+   "dur": 0.5
   },
   {
    "shot": "bracos-pra-cima",
    "src": "20261204_200138.mp4",
-   "start": 16.567,
-   "dur": 1.167
+   "start": 14.5,
+   "dur": 1.5
   },
   {
    "shot": "careta",
    "src": "20261204_200258.jpg",
-   "start": 17.733,
-   "dur": 1.133
+   "start": 16.0,
+   "dur": 1.0
   },
   {
    "shot": "nos-dois",
    "src": "20261204_193344.jpg",
-   "start": 18.867,
-   "dur": 2.3
+   "start": 17.0,
+   "dur": 4.0
   }
  ]
 }

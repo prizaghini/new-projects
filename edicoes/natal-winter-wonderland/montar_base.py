@@ -3,11 +3,8 @@ Uso: python3 montar_base.py  -> gera base.mp4 e cortes.json"""
 import json, subprocess, os
 B = "../../brutos/natal-2026-12-04/"
 FPS = 30
-MUSIC_START = 10.31          # batida da faixa onde o vídeo começa
-import librosa
-_y, _sr = librosa.load("../../sons/festive-loop-130bpm.mp3", sr=22050)
-_, _b = librosa.beat.beat_track(y=_y, sr=_sr)
-BEATS = [float(x) for x in librosa.frames_to_time(_b, sr=_sr) if x >= MUSIC_START - 0.01]
+MUSIC_START = 0.0          # a música (arranjo próprio a 120 BPM) começa junto com o vídeo
+BEATS = [i * 0.5 for i in range(80)]   # 120 BPM: uma batida a cada 0,5 s (15 quadros)
 # (arquivo, início no clipe em s, nº de batidas, rótulo)
 SHOTS = [
     ("24917.mp4",             0.2, 4, "entrada"),
@@ -29,10 +26,17 @@ SHOTS = [
     ("20261204_183008.mp4",   5.0, 1, "plateia-luzes"),
     ("20261204_200008.mp4",   4.0, 2, "sax-luz"),
     ("20261204_200008.mp4",  18.5, 1, "sax-fumaca"),
-    ("20261204_200138.mp4",   6.5, 2, "bracos-pra-cima"),
+    ("20261204_200138.mp4",   6.5, 3, "bracos-pra-cima"),
     ("20261204_200258.jpg",   0,   2, "careta"),
-    ("20261204_193344.jpg",   0,   4, "nos-dois"),
+    ("20261204_193344.jpg",   0,   8, "nos-dois"),
 ]
+# Clipes gravados em HDR (HLG) são convertidos para SDR BT.709 (compatível com qualquer celular/app)
+TONEMAP = ("zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=200,format=gbrpf32le,"
+           "zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,")
+def is_hlg(path):
+    r = subprocess.run(["ffprobe","-v","error","-select_streams","v:0","-show_entries","stream=color_transfer",
+                        "-of","csv=p=0",path], capture_output=True, text=True)
+    return "arib-std-b67" in r.stdout
 os.makedirs("seg", exist_ok=True)
 k = 0; t = 0.0; cuts = []; files = []
 for i, (src, ss, nb, label) in enumerate(SHOTS):
@@ -46,9 +50,9 @@ for i, (src, ss, nb, label) in enumerate(SHOTS):
               f"y='ih/2-(ih/zoom/2)':d={n}:s=1080x1920:fps={FPS},{grade},format=yuv420p")
         cmd = ["ffmpeg","-v","error","-y","-loop","1","-i",B+src,"-vf",vf,"-frames:v",str(n),out]
     else:
-        vf = f"fps={FPS},scale=1080:-2,crop=1080:1920,{grade},format=yuv420p"
+        vf = f"{TONEMAP if is_hlg(B+src) else ''}fps={FPS},scale=1080:-2,crop=1080:1920,{grade},format=yuv420p"
         cmd = ["ffmpeg","-v","error","-y","-ss",str(ss),"-i",B+src,"-an","-vf",vf,"-frames:v",str(n),out]
-    cmd[-1:-1] = ["-c:v","libx264","-crf","16","-preset","fast"]
+    cmd[-1:-1] = ["-c:v","libx264","-crf","16","-preset","fast","-color_primaries","bt709","-color_trc","bt709","-colorspace","bt709"]
     subprocess.run(cmd, check=True)
     cuts.append({"shot": label, "src": src, "start": round(f0/FPS,3), "dur": round(n/FPS,3)})
     files.append(out)
