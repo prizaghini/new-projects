@@ -32,6 +32,7 @@ SHOTS = [
     ("20261204_200138.mp4",   6.5, 2, "bracos-pra-cima"),
     ("24935.mp4",             2.2, 2, "brinde"),
     ("20261204_200258.jpg",   0,   2, "careta"),
+    ("25062.png",             0,   2, "drone"),
     ("20261204_193344.jpg",   0,   None, "nos-dois"),   # None = até o fim
 ]
 # Clipes gravados em HDR (HLG) são convertidos para SDR BT.709 (compatível com qualquer celular/app)
@@ -56,8 +57,8 @@ for i, (src, ss, nb, label, *extra) in enumerate(SHOTS):
     k += nb
     out = f"seg/{i:02d}_{label}.mp4"
     grade = "eq=saturation=1.12:contrast=1.04"
-    if src.endswith(".jpg"):
-        vf = (f"scale=2160:-2,crop=2160:3840,zoompan=z='1+0.06*on/{n}':x='iw/2-(iw/zoom/2)':"
+    if src.endswith((".jpg", ".png")):
+        vf = (f"scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,zoompan=z='1+0.06*on/{n}':x='iw/2-(iw/zoom/2)':"
               f"y='ih/2-(ih/zoom/2)':d={n}:s=1080x1920:fps={FPS},{grade},format=yuv420p")
         cmd = ["ffmpeg","-v","error","-y","-loop","1","-i",B+src,"-vf",vf,"-frames:v",str(n),out]
     else:

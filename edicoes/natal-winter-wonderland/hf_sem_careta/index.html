@@ -39,6 +39,10 @@
       .photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
       .photo img { position: absolute; left: 0; top: -209px; width: 1080px; height: 2338px; }
 
+      /* Drone: foto aérea que "desce" até o casal e se funde na foto final */
+      #ph-drone { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      #ph-drone img { position: absolute; left: -180px; top: 0; width: 1440px; height: 1920px; }
+
       /* Flash de luz nos cortes */
       .flash { position: absolute; inset: 0; background: var(--cream); opacity: 0; }
 
@@ -67,6 +71,10 @@
         data-start="0" data-duration="22.133" data-track-index="0"></video>
 
 
+      <div id="ph-drone" class="clip" data-start="18.267" data-duration="1.4" data-track-index="4">
+        <img id="img-drone" src="assets/fotos/25062.png" alt="" />
+      </div>
+
       <div id="intro" class="clip" data-start="0" data-duration="2.333" data-track-index="1" data-track-kind="graphics">
         <div id="intro-box">
           <div id="kicker">04 · 12 · 2026</div>
@@ -82,7 +90,7 @@
       <div id="f3" class="flash clip" data-start="12.133" data-duration="0.3" data-track-index="2"></div>
       <div id="f4" class="flash clip" data-start="18.167" data-duration="0.3" data-track-index="2"></div>
 
-      <div id="outro" class="clip" data-start="18.267" data-duration="3.866" data-track-index="1" data-track-kind="graphics">
+      <div id="outro" class="clip" data-start="19.367" data-duration="2.766" data-track-index="1" data-track-kind="graphics">
         <div id="o-shade"></div>
         <div id="outro-box">
           <div id="o-place">SEE YOU<br />NEXT WINTER</div>
@@ -107,6 +115,12 @@
       tl.fromTo("#f0", { opacity: 0 }, { opacity: 0.7, duration: 0.05, ease: "none" }, 1.161);
       tl.to("#f0", { opacity: 0, duration: 0.22, ease: "power2.out" }, 1.211);
 
+      // Drone: desce até o casal (2,13x, centro do casal vai de 544,1535 para 540,1145) e funde na foto final
+      tl.fromTo("#img-drone", { scale: 1, x: 0, y: 0, transformOrigin: "724px 1535px" },
+        { scale: 2.13, x: -4, y: -390, duration: 1.1, ease: "power2.in" }, 18.267);
+      tl.to("#img-drone", { scale: 2.2, y: -410, duration: 0.3, ease: "none" }, 19.367);
+      tl.fromTo("#ph-drone img", { opacity: 1 }, { opacity: 0, duration: 0.28, ease: "power1.inOut" }, 19.367);
+
       // Flashes curtos de luz nas viradas de bloco
       ["#f1", "#f2", "#f3", "#f4"].forEach((id) => {
         const s = { "#f1": 2.233, "#f2": 6.6, "#f3": 12.133, "#f4": 18.167 }[id];
@@ -115,10 +129,10 @@
       });
 
       // Cartão final
-      tl.fromTo("#o-place", { y: -50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.5)" }, 18.267);
-      tl.fromTo("#o-shade", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 18.267);
-      tl.fromTo("#o-date", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 18.824);
-      tl.to("#o-date", { scale: 1.06, duration: beat / 2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 19.381);
+      tl.fromTo("#o-place", { y: -50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "back.out(1.5)" }, 19.367);
+      tl.fromTo("#o-shade", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 19.367);
+      tl.fromTo("#o-date", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 19.924);
+      tl.to("#o-date", { scale: 1.06, duration: beat / 2, yoyo: true, repeat: 1, ease: "sine.inOut" }, 20.481);
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>
