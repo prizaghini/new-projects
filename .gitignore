@@ -1,3 +1,9 @@
 __pycache__/
 *.pyc
 .env
+
+# Editor de vídeo
+ferramentas/
+**/.hyperframes/
+**/renders/
+node_modules/

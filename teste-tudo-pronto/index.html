@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #14101f;
+        --ink: #ffffff;
+        --accent: #ff5a36;
+        --font-display: "Montserrat";
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        font-family: var(--font-display);
+      }
+      #stage {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 48px;
+      }
+      #check {
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #check svg { width: 120px; height: 120px; }
+      #title {
+        color: var(--ink);
+        font-size: 118px;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        line-height: 1;
+        text-align: center;
+      }
+      #title .w { display: inline-block; }
+      #bar {
+        width: 0;
+        height: 14px;
+        border-radius: 7px;
+        background: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="1920">
+      <div id="stage" class="clip" data-start="0" data-duration="5" data-track-index="0">
+        <div id="check">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path id="tick" d="M5 12.5l4.5 4.5L19 7.5" stroke-dasharray="24" stroke-dashoffset="24" />
+          </svg>
+        </div>
+        <h1 id="title"><span class="w" id="w1">Tudo</span> <span class="w" id="w2">pronto!</span></h1>
+        <div id="bar"></div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#check", { scale: 0.55, rotation: -60 }, { scale: 1, rotation: 0, duration: 0.6, ease: "back.out(1.8)" }, 0);
+      tl.to("#tick", { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" }, 0.35);
+      tl.fromTo("#w1", { y: 50, opacity: 0.35 }, { y: 0, opacity: 1, duration: 0.5, ease: "power4.out" }, 0);
+      tl.fromTo("#w2", { y: 50, opacity: 0.35 }, { y: 0, opacity: 1, duration: 0.5, ease: "power4.out" }, 0.15);
+      tl.to("#bar", { width: 520, duration: 0.8, ease: "power3.inOut" }, 0.6);
+      tl.to("#check", { scale: 1.08, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.6);
+      tl.to("#stage", { scale: 1.04, duration: 2.5, ease: "none" }, 2.3);
+      tl.to("#stage", { opacity: 0, duration: 0.35, ease: "power2.in" }, 4.55);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
