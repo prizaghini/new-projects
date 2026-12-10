@@ -3,19 +3,27 @@ Uso: python3 montar_base.py  -> gera base.mp4 e cortes.json"""
 import json, subprocess, os
 B = "../../brutos/natal-2026-12-04/"
 FPS = 30
-MUSIC_START = 0.0          # a música (arranjo próprio a 120 BPM) começa junto com o vídeo
-BEATS = [i * 0.5 for i in range(80)]   # 120 BPM: uma batida a cada 0,5 s (15 quadros)
+MUSIC_START = 0.0
+# Música da referência (107,7 BPM), com 1ª batida alinhada a 0 s e um salto de 16 batidas
+# (12,887 s -> 4,087 s) para chegar a ~22 s. Ver musica_referencia.sh.
+_b = [0.093,0.673,1.254,1.834,2.438,2.995,3.529,4.087,4.621,5.178,5.712,6.269,6.803,7.361,7.895,
+      8.429,8.986,9.543,10.101,10.658,11.215,11.773,12.33,12.887]
+SPLICE = 12.887 - 0.093
+END = SPLICE + (13.444 - 4.087)
+BEATS = [x - 0.093 for x in _b[:23]] + [SPLICE + (x - 4.087) for x in _b[7:]]
+while BEATS[-1] + 0.557 < END - 0.05: BEATS.append(BEATS[-1] + 0.557)
+BEATS.append(END)   # o último plano vai até o fim da música
 # (arquivo, início no clipe em s, nº de batidas, rótulo)
 SHOTS = [
     ("24917.mp4",             0.2, 4, "entrada"),
     ("24904.mp4",             2.6, 2, "letreiro-welcome"),
     ("24904.mp4",             6.2, 2, "letreiro-wonderland"),
-    ("20261204_171801.mp4",   0.3, 2, "arvore-bar"),
+    ("24920.mp4",             0.6, 2, "arvore-de-natal"),
+    ("24939.mp4",             3.5, 2, "christmas-market"),
     ("20261204_172542.mp4",   0.0, 2, "circus-bar"),
     ("20261204_172542.mp4",   8.5, 1, "fine-wines"),
     ("20261204_172628.mp4",   2.0, 1, "teto-circo"),
     ("20261204_172557.mp4",   0.4, 1, "mestre-picadeiro"),
-    ("20261204_172557.mp4",   5.0, 1, "crianca"),
     ("20261204_195705.jpg",   0,   2, "lustre-pretzel"),
     ("20261204_175215.mp4",   2.2, 1, "jogo-bolas"),
     ("20261204_182017.jpg",   0,   1, "esquis"),
@@ -23,12 +31,11 @@ SHOTS = [
     ("20261204_180507.mp4",  13.5, 1, "quebra-nozes-verde"),
     ("20261204_183008.mp4",  12.0, 1, "plateia"),
     ("20261204_183339.mp4",   9.0, 1, "palco-roxo"),
-    ("20261204_183008.mp4",   5.0, 1, "plateia-luzes"),
     ("20261204_200008.mp4",   4.0, 2, "sax-luz"),
-    ("20261204_200008.mp4",  18.5, 1, "sax-fumaca"),
-    ("20261204_200138.mp4",   6.5, 3, "bracos-pra-cima"),
+    ("20261204_200138.mp4",   6.5, 2, "bracos-pra-cima"),
+    ("24937.jpg",             0,   1, "brinde"),
     ("20261204_200258.jpg",   0,   2, "careta"),
-    ("20261204_193344.jpg",   0,   8, "nos-dois"),
+    ("20261204_193344.jpg",   0,   None, "nos-dois"),   # None = até o fim
 ]
 # Clipes gravados em HDR (HLG) são convertidos para SDR BT.709 (compatível com qualquer celular/app)
 TONEMAP = ("zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=200,format=gbrpf32le,"
@@ -40,6 +47,7 @@ def is_hlg(path):
 os.makedirs("seg", exist_ok=True)
 k = 0; t = 0.0; cuts = []; files = []
 for i, (src, ss, nb, label) in enumerate(SHOTS):
+    if nb is None: nb = len(BEATS) - 1 - k
     t0, t1 = BEATS[k] - MUSIC_START, BEATS[k + nb] - MUSIC_START
     f0, f1 = round(t0 * FPS), round(t1 * FPS); n = f1 - f0
     k += nb

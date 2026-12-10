@@ -1,6 +1,11 @@
 # Áudio do vídeo
 
-## v2 (atual)
+## v3 (atual)
+- Trilha: "Sleigh Ride", tirada do vídeo de referência (`referencias/25866.mp4`), **a pedido, para conta pessoal**.
+  ⚠️ Não é licenciada para uso comercial e as plataformas podem silenciar ou bloquear o vídeo.
+  Montagem: `musica_referencia.sh` (repete 4 compassos para chegar a 22 s).
+
+## v2
 - Trilha: arranjo próprio e animado de "Jingle Bells" (James Lord Pierpont, 1857, **domínio público**),
   composto em `sons/arranjos/jingle_bells_120.py` (120 BPM) e sintetizado com o banco de timbres FluidR3_GM (licença MIT).
   Não usa nenhuma gravação de terceiros.
