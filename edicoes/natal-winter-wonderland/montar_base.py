@@ -15,7 +15,7 @@ while BEATS[-1] + 0.557 < END - 0.05: BEATS.append(BEATS[-1] + 0.557)
 BEATS.append(END)   # o último plano vai até o fim da música
 # (arquivo, início no clipe em s, nº de batidas, rótulo)
 SHOTS = [
-    ("24917.mp4",             0.2, 4, "entrada"),
+    ("25871.mp4",             0.056, 4, "entrada", {"freeze_at": 1.161, "freeze_for": 0.567}),
     ("24904.mp4",             2.6, 2, "letreiro-welcome"),
     ("24904.mp4",             6.2, 2, "letreiro-wonderland"),
     ("24920.mp4",             2.0, 2, "arvore-de-natal"),
@@ -24,7 +24,7 @@ SHOTS = [
     ("20261204_172628.mp4",   2.0, 1, "teto-circo"),
     ("20261204_172557.mp4",   0.4, 1, "mestre-picadeiro"),
     ("25870.mp4",             0.2, 2, "jogo-bolas"),
-    ("20261204_182017.jpg",   0,   2, "esquis"),
+    ("24930.mp4",             2.0, 2, "comida"),
     ("20261204_180507.mp4",   6.5, 2, "quebra-nozes"),
     ("20261204_183008.mp4",  12.0, 1, "plateia"),
     ("20261204_183339.mp4",   9.0, 2, "palco-roxo"),
@@ -43,7 +43,8 @@ def is_hlg(path):
     return "arib-std-b67" in r.stdout
 os.makedirs("seg", exist_ok=True)
 k = 0; t = 0.0; cuts = []; files = []
-for i, (src, ss, nb, label) in enumerate(SHOTS):
+for i, (src, ss, nb, label, *extra) in enumerate(SHOTS):
+    opts = extra[0] if extra else {}
     if nb is None: nb = len(BEATS) - 1 - k
     t0, t1 = BEATS[k] - MUSIC_START, BEATS[k + nb] - MUSIC_START
     f0, f1 = round(t0 * FPS), round(t1 * FPS); n = f1 - f0
@@ -55,7 +56,11 @@ for i, (src, ss, nb, label) in enumerate(SHOTS):
               f"y='ih/2-(ih/zoom/2)':d={n}:s=1080x1920:fps={FPS},{grade},format=yuv420p")
         cmd = ["ffmpeg","-v","error","-y","-loop","1","-i",B+src,"-vf",vf,"-frames:v",str(n),out]
     else:
-        vf = f"{TONEMAP if is_hlg(B+src) else ''}fps={FPS},scale=1080:-2,crop=1080:1920,{grade},format=yuv420p"
+        freeze = ""
+        if "freeze_at" in opts:   # congela um quadro (ex.: braços abertos) por um tempo, depois segue
+            freeze = (f"loop=loop={round(opts['freeze_for']*FPS)}:size=1:start={round(opts['freeze_at']*FPS)},"
+                      f"setpts=N/FRAME_RATE/TB,")
+        vf = f"{TONEMAP if is_hlg(B+src) else ''}fps={FPS},{freeze}scale=1080:-2,crop=1080:1920,{grade},format=yuv420p"
         cmd = ["ffmpeg","-v","error","-y","-ss",str(ss),"-i",B+src,"-an","-vf",vf,"-frames:v",str(n),out]
     cmd[-1:-1] = ["-c:v","libx264","-crf","16","-preset","fast","-color_primaries","bt709","-color_trc","bt709","-colorspace","bt709"]
     subprocess.run(cmd, check=True)

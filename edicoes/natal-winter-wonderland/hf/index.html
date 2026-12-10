@@ -66,9 +66,6 @@
       <video id="base" class="clip" src="assets/base.mp4" muted playsinline
         data-start="0" data-duration="22.133" data-track-index="0"></video>
 
-      <div id="ph-esquis" class="photo clip" data-start="10.0" data-duration="1.1" data-track-index="3">
-        <img id="img-esquis" src="assets/fotos/20261204_182017.jpg" alt="" />
-      </div>
       <div id="ph-careta" class="photo clip" data-start="17.133" data-duration="1.134" data-track-index="3">
         <img id="img-careta" src="assets/fotos/20261204_200258.jpg" alt="" />
       </div>
@@ -82,6 +79,7 @@
         </div>
       </div>
 
+      <div id="f0" class="flash clip" data-start="1.161" data-duration="0.3" data-track-index="2"></div>
       <div id="f1" class="flash clip" data-start="2.233" data-duration="0.3" data-track-index="2"></div>
       <div id="f2" class="flash clip" data-start="6.6" data-duration="0.3" data-track-index="2"></div>
       <div id="f3" class="flash clip" data-start="12.133" data-duration="0.3" data-track-index="2"></div>
@@ -106,15 +104,16 @@
       tl.to("#intro-box", { y: -30, opacity: 0, duration: 0.22, ease: "power2.in" }, 2.08);
 
       // Fotos: cada uma com um movimento próprio
-      // Esquis: zoom rápido para dentro, girando
-      tl.fromTo("#img-esquis", { scale: 1.12, x: 20, rotation: -2, transformOrigin: "55% 45%" },
-        { scale: 1.38, x: -20, rotation: 4, duration: 1.1, ease: "power3.in" }, 10.0);
       // Careta: aproxima devagar e dá um "punch-in" cômico no rosto com tremidinha
       tl.fromTo("#img-careta", { scale: 1.0, rotation: 0, transformOrigin: "28% 48%" },
         { scale: 1.08, duration: 0.5, ease: "sine.out" }, 17.133);
       tl.to("#img-careta", { scale: 1.48, duration: 0.12, ease: "power4.out" }, 17.133 + beat);
       tl.to("#img-careta", { keyframes: [{ rotation: -3, duration: 0.06 }, { rotation: 3, duration: 0.08 },
         { rotation: -2, duration: 0.08 }, { rotation: 1, duration: 0.08 }, { rotation: 0, duration: 0.1 }] }, 17.133 + beat + 0.05);
+
+      // Congelamento dos braços abertos: flash rápido (estilo "foto")
+      tl.fromTo("#f0", { opacity: 0 }, { opacity: 0.7, duration: 0.05, ease: "none" }, 1.161);
+      tl.to("#f0", { opacity: 0, duration: 0.22, ease: "power2.out" }, 1.211);
 
       // Flashes curtos de luz nas viradas de bloco
       ["#f1", "#f2", "#f3", "#f4"].forEach((id) => {
