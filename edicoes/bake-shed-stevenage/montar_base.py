@@ -10,15 +10,16 @@ GRADE = "eq=saturation=1.08:contrast=1.03"
 
 # (arquivo, início no clipe, duração, rótulo)
 SHOTS = [
-    ("limpo/27007_limpo.mp4",      0.0, 3.8,   "placas"),        # câmera lenta 0.75x
-    (B + "26479.mp4",              0.0, 8.6,   "chegada"),
-    (B + "26480.mp4",              0.0, 8.0,   "garagem-natal"),
-    (B + "26487.jpg",              0,   3.0,   "foto-poltrona"),
-    (B + "26490.mp4",              0.0, 6.6,   "carrot-cake"),
-    (B + "26489.mp4",              0.0, 12.3,  "blondie"),       # últimos 2 s congelados
+    ("limpo/27007_limpo.mp4",      0.0, 3.8,   "placas"),
+    (B + "26479.mp4",              0.0, 10.75, "chegada"),
+    (B + "26480.mp4",              0.0, 9.4,   "garagem-natal"),
+    (B + "26487.jpg",              0,   3.5,   "foto-poltrona"),
+    (B + "26490.mp4",              0.0, 7.75,  "carrot-cake"),
+    (B + "26489.mp4",              0.0, 14.3,  "blondie"),       # últimos 4 s congelados
 ]
-SLOW = {"placas": 1/0.75}
-HOLD = {"blondie": 2.0}   # segura o último quadro (s)
+# câmera lenta (fator de alongamento) para dar tempo à locução
+SLOW = {"placas": 1/0.75, "chegada": 1/0.8, "garagem-natal": 1/0.85, "carrot-cake": 1/0.85}
+HOLD = {"blondie": 4.0}   # segura o último quadro (s)
 
 def is_hlg(p):
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",

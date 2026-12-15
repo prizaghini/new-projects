@@ -1,5 +1,5 @@
 {
- "total": 42.3,
+ "total": 49.467,
  "cuts": [
   {
    "shot": "placas",
@@ -9,27 +9,27 @@
   {
    "shot": "chegada",
    "start": 3.8,
-   "dur": 8.6
+   "dur": 10.733
   },
   {
    "shot": "garagem-natal",
-   "start": 12.4,
-   "dur": 8.0
+   "start": 14.533,
+   "dur": 9.4
   },
   {
    "shot": "foto-poltrona",
-   "start": 20.4,
-   "dur": 3.0
+   "start": 23.933,
+   "dur": 3.5
   },
   {
    "shot": "carrot-cake",
-   "start": 23.4,
-   "dur": 6.6
+   "start": 27.433,
+   "dur": 7.733
   },
   {
    "shot": "blondie",
-   "start": 30.0,
-   "dur": 12.3
+   "start": 35.167,
+   "dur": 14.3
   }
  ]
 }
