@@ -10,14 +10,14 @@ GRADE = "eq=saturation=1.08:contrast=1.03"
 
 # (arquivo, início no clipe, duração, rótulo)
 SHOTS = [
-    (B + "26479.mp4",              0.0, 3.0,   "chegada"),
-    ("limpo/27007_limpo.mp4",      0.0, 2.833, "placas"),
-    (B + "26479.mp4",              3.2, 4.5,   "garagem"),
-    (B + "26480.mp4",              0.8, 6.2,   "cantinho-natal"),
-    (B + "26487.jpg",              0,   2.4,   "foto-poltrona"),
-    (B + "26490.mp4",              1.0, 3.8,   "carrot-cake"),
-    (B + "26489.mp4",              1.7, 8.6,   "blondie"),
+    ("limpo/27007_limpo.mp4",      0.0, 3.8,   "placas"),        # câmera lenta 0.75x
+    (B + "26479.mp4",              0.0, 8.6,   "chegada"),
+    (B + "26480.mp4",              0.0, 8.0,   "garagem-natal"),
+    (B + "26487.jpg",              0,   3.0,   "foto-poltrona"),
+    (B + "26490.mp4",              0.0, 6.6,   "carrot-cake"),
+    (B + "26489.mp4",              0.0, 10.3,  "blondie"),
 ]
+SLOW = {"placas": 1/0.75}
 
 def is_hlg(p):
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
@@ -36,7 +36,8 @@ for i, (src, ss, dur, label) in enumerate(SHOTS):
         cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", src, "-vf", vf, "-frames:v", str(n), out]
     else:
         tm = TONEMAP if is_hlg(src) else ""
-        vf = f"{tm}fps={FPS},scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,{GRADE},format=yuv420p"
+        sp = f"setpts={SLOW[label]:.4f}*PTS," if label in SLOW else ""
+        vf = f"{tm}{sp}fps={FPS},scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,{GRADE},format=yuv420p"
         cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-i", src, "-an", "-vf", vf, "-frames:v", str(n), out]
     subprocess.run(cmd + ["-c:v", "libx264", "-crf", "16", "-r", str(FPS)], check=True)
     lista.append(f"file '{out}'")
