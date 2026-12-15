@@ -7,8 +7,13 @@
    "end": 5.067
   },
   {
-   "shot": "placas",
+   "shot": "placa-carro",
    "start": 5.067,
+   "end": 6.567
+  },
+  {
+   "shot": "placas",
+   "start": 6.567,
    "end": 9.7
   },
   {
@@ -27,13 +32,28 @@
    "end": 40.05
   },
   {
-   "shot": "carrot-cake",
+   "shot": "porta-shed",
    "start": 40.05,
+   "end": 42.0
+  },
+  {
+   "shot": "carrot-cake",
+   "start": 42.0,
    "end": 44.3
   },
   {
    "shot": "blondie",
    "start": 44.3,
+   "end": 54.0
+  },
+  {
+   "shot": "take-a-bag",
+   "start": 54.0,
+   "end": 55.1
+  },
+  {
+   "shot": "blondie-2",
+   "start": 55.1,
    "end": 56.5
   },
   {
