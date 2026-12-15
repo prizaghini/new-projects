@@ -1,12 +1,15 @@
 name: Marketing email digest
 
 on:
-  # No `schedule:` trigger here on purpose: GitHub's own cron delivery for
-  # this repo became unreliable (runs drifting hours late, sometimes by
-  # most of a day) rather than firing at the configured 05:45 UTC. Timing
-  # is instead driven externally by a Claude Code Remote Routine that
-  # calls the GitHub API to dispatch this workflow at exactly 05:45 UTC
-  # on weekdays, landing by ~7am UK time year-round.
+  schedule:
+    # Weekdays at 05:45 UTC -> lands by ~7am UK time year-round. GitHub's
+    # own delivery of this event has sometimes drifted hours late under
+    # load, and a 2026-12-07 attempt to replace it with an externally
+    # triggered workflow_dispatch (via a Claude Code Remote Routine)
+    # turned out less reliable still - it silently failed to fire at all
+    # for a full week. Restored this as the reliable baseline: often
+    # on time, worst case a few hours late, but never silently absent.
+    - cron: "45 5 * * 1-5"
   workflow_dispatch: {}
 
 permissions:
