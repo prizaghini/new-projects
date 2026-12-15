@@ -15,9 +15,10 @@ SHOTS = [
     (B + "26480.mp4",              0.0, 8.0,   "garagem-natal"),
     (B + "26487.jpg",              0,   3.0,   "foto-poltrona"),
     (B + "26490.mp4",              0.0, 6.6,   "carrot-cake"),
-    (B + "26489.mp4",              0.0, 10.3,  "blondie"),
+    (B + "26489.mp4",              0.0, 12.3,  "blondie"),       # últimos 2 s congelados
 ]
 SLOW = {"placas": 1/0.75}
+HOLD = {"blondie": 2.0}   # segura o último quadro (s)
 
 def is_hlg(p):
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
@@ -37,6 +38,7 @@ for i, (src, ss, dur, label) in enumerate(SHOTS):
     else:
         tm = TONEMAP if is_hlg(src) else ""
         sp = f"setpts={SLOW[label]:.4f}*PTS," if label in SLOW else ""
+        sp += f"tpad=stop_mode=clone:stop_duration={HOLD[label]}," if label in HOLD else ""
         vf = f"{tm}{sp}fps={FPS},scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,{GRADE},format=yuv420p"
         cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-i", src, "-an", "-vf", vf, "-frames:v", str(n), out]
     subprocess.run(cmd + ["-c:v", "libx264", "-crf", "16", "-r", str(FPS)], check=True)
