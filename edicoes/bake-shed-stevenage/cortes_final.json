@@ -1,0 +1,50 @@
+{
+ "total": 73.0,
+ "cuts": [
+  {
+   "shot": "gancho-foto",
+   "start": 0.0,
+   "end": 5.067
+  },
+  {
+   "shot": "placas",
+   "start": 5.067,
+   "end": 9.7
+  },
+  {
+   "shot": "chegada",
+   "start": 9.7,
+   "end": 24.15
+  },
+  {
+   "shot": "natal",
+   "start": 24.15,
+   "end": 32.05
+  },
+  {
+   "shot": "foto-poltrona",
+   "start": 32.05,
+   "end": 40.05
+  },
+  {
+   "shot": "carrot-cake",
+   "start": 40.05,
+   "end": 44.3
+  },
+  {
+   "shot": "blondie",
+   "start": 44.3,
+   "end": 56.5
+  },
+  {
+   "shot": "natal-2",
+   "start": 56.5,
+   "end": 61.6
+  },
+  {
+   "shot": "final",
+   "start": 61.6,
+   "end": 73.0
+  }
+ ]
+}
