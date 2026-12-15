@@ -1,0 +1,40 @@
+{
+ "total": 31.333,
+ "cuts": [
+  {
+   "shot": "chegada",
+   "start": 0.0,
+   "dur": 3.0
+  },
+  {
+   "shot": "placas",
+   "start": 3.0,
+   "dur": 2.833
+  },
+  {
+   "shot": "garagem",
+   "start": 5.833,
+   "dur": 4.5
+  },
+  {
+   "shot": "cantinho-natal",
+   "start": 10.333,
+   "dur": 6.2
+  },
+  {
+   "shot": "foto-poltrona",
+   "start": 16.533,
+   "dur": 2.4
+  },
+  {
+   "shot": "carrot-cake",
+   "start": 18.933,
+   "dur": 3.8
+  },
+  {
+   "shot": "blondie",
+   "start": 22.733,
+   "dur": 8.6
+  }
+ ]
+}

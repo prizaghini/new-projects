@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --cream: #fff4e0;
+        --pink: #E78FD3;
+        --grad: linear-gradient(90deg, #7F7DF0 0%, #DC8ADA 100%);
+        --font-display: "Montserrat";
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; font-family: var(--font-display); }
+      #base { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+
+      /* Gancho: terço superior */
+      #hook { position: absolute; inset: 0; }
+      #hook-shade { position: absolute; left: 0; top: 0; width: 1080px; height: 900px;
+        background: linear-gradient(180deg, rgba(20,10,30,0.72) 0%, rgba(20,10,30,0.4) 60%, rgba(20,10,30,0) 100%); }
+      #hook-box { position: absolute; left: 80px; top: 250px; width: 920px; }
+      .big { color: var(--cream); font-weight: 900; font-size: 104px; line-height: 0.95; letter-spacing: -0.01em;
+        text-transform: uppercase; text-shadow: 0 6px 28px rgba(10,4,20,0.6); }
+      .pink { color: var(--pink); }
+
+      /* Lições: pílula em gradiente no topo */
+      .lesson { position: absolute; left: 70px; top: 250px; display: flex; align-items: center; gap: 18px; }
+      .num { width: 84px; height: 84px; border-radius: 50%; background: #fff; color: #2a1640;
+        font-weight: 900; font-size: 40px; display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 6px 20px rgba(20,10,40,0.35); }
+      .label { background: var(--grad); color: #fff; font-weight: 800; font-size: 46px; letter-spacing: 0.01em;
+        padding: 16px 30px; border-radius: 44px; text-shadow: 0 1px 6px rgba(40,20,80,0.45);
+        box-shadow: 0 6px 20px rgba(20,10,40,0.35); }
+
+      #credit { position: absolute; left: 70px; top: 360px; color: #fff; font-weight: 600; font-size: 30px;
+        background: rgba(20,10,30,0.55); padding: 8px 18px; border-radius: 22px; }
+
+      /* Final */
+      #end { position: absolute; inset: 0; }
+      #end-shade { position: absolute; inset: 0; background: rgba(20,10,30,0.55); }
+      #end-box { position: absolute; left: 80px; top: 640px; width: 920px; text-align: center; }
+      #fade-out { position: absolute; inset: 0; background: #000; }
+
+      /* GUIA DE LOCUÇÃO (só no rascunho) */
+      .guide { position: absolute; left: 60px; top: 1440px; width: 960px; padding: 26px 34px 30px;
+        background: rgba(10,6,16,0.82); border: 3px solid #FFD54A; border-radius: 22px; }
+      .guide .tag { color: #FFD54A; font-weight: 800; font-size: 26px; letter-spacing: 0.16em; margin-bottom: 10px; font-size: 28px; }
+      .guide .say { color: #fff; font-weight: 600; font-size: 46px; line-height: 1.22; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="31.333" data-width="1080" data-height="1920">
+      <video id="base" class="clip" src="assets/base.mp4" muted playsinline
+        data-start="0" data-duration="31.333" data-track-index="0"></video>
+
+      <div id="hook" class="clip" data-start="0" data-duration="3" data-track-index="1">
+        <div id="hook-shade"></div>
+        <div id="hook-box"><div class="big">This garage<br />taught me<br /><span class="pink">marketing</span></div></div>
+      </div>
+
+      <div id="l1" class="lesson clip" data-start="3" data-duration="4.5" data-track-index="2"><div class="num">1</div><div class="label">Social proof</div></div>
+      <div id="l2" class="lesson clip" data-start="7.5" data-duration="2.833" data-track-index="2"><div class="num">2</div><div class="label">Easy to find</div></div>
+      <div id="l3" class="lesson clip" data-start="10.333" data-duration="6.2" data-track-index="2"><div class="num">3</div><div class="label">Design a share moment</div></div>
+      <div id="l4" class="lesson clip" data-start="18.933" data-duration="3.8" data-track-index="2"><div class="num">4</div><div class="label">Make choosing easy</div></div>
+      <div id="l5" class="lesson clip" data-start="22.733" data-duration="5.267" data-track-index="2"><div class="num">5</div><div class="label">Zero friction</div></div>
+
+      <div id="credit" class="clip" data-start="3" data-duration="2.833" data-track-index="3">Video: @thatmillennialllucy</div>
+
+      <div id="end" class="clip" data-start="28" data-duration="3.333" data-track-index="1">
+        <div id="end-shade"></div>
+        <div id="end-box"><div class="big">Customers<br />are the best<br /><span class="pink">marketing</span></div></div>
+      </div>
+
+      <!-- GUIA DE LOCUÇÃO: remover na versão final -->
+      <div id="g1" class="guide clip" data-start="0.2" data-duration="2.8" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“This garage just taught me a marketing lesson.”</div></div>
+      <div id="g2" class="guide clip" data-start="3" data-duration="2.833" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“Found it on TikTok, through someone I follow.”</div></div>
+      <div id="g3" class="guide clip" data-start="5.833" data-duration="4.5" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“That’s social proof. No ad needed. And road signs guided me right to the door.”</div></div>
+      <div id="g4" class="guide clip" data-start="10.333" data-duration="6.2" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“She turned her garage into a Christmas set: a photo moment every visitor wants to share.”</div></div>
+      <div id="g5" class="guide clip" data-start="16.533" data-duration="2.4" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“And yes… I shared mine.”</div></div>
+      <div id="g6" class="guide clip" data-start="18.933" data-duration="3.8" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“Clear prices, great variety. Easy decision.”</div></div>
+      <div id="g7" class="guide clip" data-start="22.733" data-duration="5.267" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“Even a thank-you sticker. Then scan the QR code, pay, done.”</div></div>
+      <div id="g8" class="guide clip" data-start="28" data-duration="3.333" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“Great experiences don’t need ads. Your customers become your marketing.”</div></div>
+
+      <div id="fade-out" class="clip" data-start="30.5" data-duration="0.833" data-track-index="6" style="opacity:0"></div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Gancho
+      tl.fromTo("#hook-shade", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0);
+      tl.fromTo("#hook-box", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.1);
+      tl.to("#hook", { opacity: 0, duration: 0.2, ease: "power2.in" }, 2.8);
+
+      // Lições: entram da esquerda, saem para cima
+      [["#l1", 3, 4.5], ["#l2", 7.5, 2.833], ["#l3", 10.333, 6.2], ["#l4", 18.933, 3.8], ["#l5", 22.733, 5.267]]
+        .forEach(([id, s, d]) => {
+          tl.fromTo(id + " .num", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2)" }, s);
+          tl.fromTo(id + " .label", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, s + 0.08);
+          tl.to(id, { y: -20, opacity: 0, duration: 0.2, ease: "power2.in" }, s + d - 0.2);
+        });
+
+      tl.fromTo("#credit", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.2);
+      tl.to("#credit", { opacity: 0, duration: 0.2 }, 5.6);
+
+      // Final
+      tl.fromTo("#end-shade", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 28);
+      tl.fromTo("#end-box", { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" }, 28.1);
+      tl.fromTo("#fade-out", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.in" }, 30.5);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
