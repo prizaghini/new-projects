@@ -41,6 +41,10 @@
       #end { position: absolute; inset: 0; }
       #end-shade { position: absolute; inset: 0; background: rgba(20,10,30,0.55); }
       #end-box { position: absolute; left: 80px; top: 640px; width: 920px; text-align: center; }
+      .kicker { display: inline-block; background: var(--grad); color: #fff; font-weight: 800; font-size: 34px;
+        letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 24px; border-radius: 30px; margin-bottom: 22px;
+        text-shadow: 0 1px 6px rgba(40,20,80,0.45); }
+      #cta { margin-top: 34px; margin-bottom: 0; }
       #fade-out { position: absolute; inset: 0; background: #000; }
 
       /* GUIA DE LOCUÇÃO (só no rascunho) */
@@ -57,31 +61,29 @@
 
       <div id="hook" class="clip" data-start="0" data-duration="3" data-track-index="1">
         <div id="hook-shade"></div>
-        <div id="hook-box"><div class="big">This garage<br />taught me<br /><span class="pink">marketing</span></div></div>
+        <div id="hook-box"><div class="kicker">5 lessons from a cake shed</div><div class="big">How to get<br />customers<br /><span class="pink">without ads</span></div></div>
       </div>
 
-      <div id="l1" class="lesson clip" data-start="3" data-duration="4.5" data-track-index="2"><div class="num">1</div><div class="label">Social proof</div></div>
-      <div id="l2" class="lesson clip" data-start="7.5" data-duration="2.833" data-track-index="2"><div class="num">2</div><div class="label">Easy to find</div></div>
-      <div id="l3" class="lesson clip" data-start="10.333" data-duration="6.2" data-track-index="2"><div class="num">3</div><div class="label">Design a share moment</div></div>
-      <div id="l4" class="lesson clip" data-start="18.933" data-duration="3.8" data-track-index="2"><div class="num">4</div><div class="label">Make choosing easy</div></div>
-      <div id="l5" class="lesson clip" data-start="22.733" data-duration="5.267" data-track-index="2"><div class="num">5</div><div class="label">Zero friction</div></div>
-
-      <div id="credit" class="clip" data-start="3" data-duration="2.833" data-track-index="3">Video: @thatmillennialllucy</div>
+      <div id="l1" class="lesson clip" data-start="3" data-duration="4.5" data-track-index="2"><div class="num">1</div><div class="label">Get people talking</div></div>
+      <div id="l2" class="lesson clip" data-start="7.5" data-duration="2.833" data-track-index="2"><div class="num">2</div><div class="label">Be easy to find</div></div>
+      <div id="l3" class="lesson clip" data-start="10.333" data-duration="6.2" data-track-index="2"><div class="num">3</div><div class="label">Create a photo moment</div></div>
+      <div id="l4" class="lesson clip" data-start="18.933" data-duration="3.8" data-track-index="2"><div class="num">4</div><div class="label">Show your prices</div></div>
+      <div id="l5" class="lesson clip" data-start="22.733" data-duration="5.267" data-track-index="2"><div class="num">5</div><div class="label">Make paying effortless</div></div>
 
       <div id="end" class="clip" data-start="28" data-duration="3.333" data-track-index="1">
         <div id="end-shade"></div>
-        <div id="end-box"><div class="big">Customers<br />are the best<br /><span class="pink">marketing</span></div></div>
+        <div id="end-box"><div class="big">Your next<br />customer is<br /><span class="pink">scrolling</span></div><div id="cta" class="kicker">Save this for later</div></div>
       </div>
 
       <!-- GUIA DE LOCUÇÃO: remover na versão final -->
-      <div id="g1" class="guide clip" data-start="0.2" data-duration="2.8" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“This garage just taught me a marketing lesson.”</div></div>
-      <div id="g2" class="guide clip" data-start="3" data-duration="2.833" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“Found it on TikTok, through someone I follow.”</div></div>
-      <div id="g3" class="guide clip" data-start="5.833" data-duration="4.5" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“That’s social proof. No ad needed. And road signs guided me right to the door.”</div></div>
-      <div id="g4" class="guide clip" data-start="10.333" data-duration="6.2" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“She turned her garage into a Christmas set: a photo moment every visitor wants to share.”</div></div>
-      <div id="g5" class="guide clip" data-start="16.533" data-duration="2.4" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“And yes… I shared mine.”</div></div>
-      <div id="g6" class="guide clip" data-start="18.933" data-duration="3.8" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“Clear prices, great variety. Easy decision.”</div></div>
-      <div id="g7" class="guide clip" data-start="22.733" data-duration="5.267" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“Even a thank-you sticker. Then scan the QR code, pay, done.”</div></div>
-      <div id="g8" class="guide clip" data-start="28" data-duration="3.333" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“Great experiences don’t need ads. Your customers become your marketing.”</div></div>
+      <div id="g1" class="guide clip" data-start="0.2" data-duration="2.8" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“Stop paying for ads. Watch what this garage does.”</div></div>
+      <div id="g2" class="guide clip" data-start="3" data-duration="2.833" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“Step one: get people talking.”</div></div>
+      <div id="g3" class="guide clip" data-start="5.833" data-duration="4.5" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“I found her on TikTok, not an ad. Step two: make it easy to find you.”</div></div>
+      <div id="g4" class="guide clip" data-start="10.333" data-duration="6.2" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“Step three: build a moment people want to photograph. Every photo is free advertising.”</div></div>
+      <div id="g5" class="guide clip" data-start="16.533" data-duration="2.4" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“Yes… I posted mine.”</div></div>
+      <div id="g6" class="guide clip" data-start="18.933" data-duration="3.8" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“Step four: show your prices. Confused customers don’t buy.”</div></div>
+      <div id="g7" class="guide clip" data-start="22.733" data-duration="5.267" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“Step five: make paying effortless. Scan, pay, done. Every extra step loses a sale.”</div></div>
+      <div id="g8" class="guide clip" data-start="28" data-duration="3.333" data-track-index="5"><div class="tag">VOICEOVER · SAY</div><div class="say">“Your next customer is scrolling right now. Give them something to share.”</div></div>
 
       <div id="fade-out" class="clip" data-start="30.5" data-duration="0.833" data-track-index="6" style="opacity:0"></div>
     </div>
@@ -103,12 +105,11 @@
           tl.to(id, { y: -20, opacity: 0, duration: 0.2, ease: "power2.in" }, s + d - 0.2);
         });
 
-      tl.fromTo("#credit", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.2);
-      tl.to("#credit", { opacity: 0, duration: 0.2 }, 5.6);
 
       // Final
       tl.fromTo("#end-shade", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 28);
       tl.fromTo("#end-box", { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" }, 28.1);
+      tl.fromTo("#cta", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 28.9);
       tl.fromTo("#fade-out", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.in" }, 30.5);
 
       window.__timelines["main"] = tl;
