@@ -2,18 +2,20 @@
 rótulos de marketing e cartão final, cronometrados pela voz."""
 import json, html
 
-DUR = 73.0
-groups = json.load(open("voz/legenda.json"))
+DUR = 66.5          # v3: narração 1.1x mais rápida
+HOOK = 4.62
+CAPTIONS = False    # v3: Cilla pediu sem legenda
+groups = json.load(open("voz/legenda.json")) if CAPTIONS else []
 
 LESSONS = [  # (início, fim, texto)
-    (9.70, 15.00, "Word of mouth, online"),
-    (19.22, 24.15, "Easy to find"),
-    (24.15, 32.05, "Something to do, not just buy"),
-    (35.88, 40.05, "Made to be shared"),
-    (44.34, 51.30, "Clear prices, lovely packaging"),
-    (51.34, 56.50, "Effortless to pay"),
+    (8.82, 13.65, "Word of mouth, online"),
+    (17.47, 22.02, "Easy to find"),
+    (22.02, 29.14, "Something to do, not just buy"),
+    (32.62, 36.41, "Made to be shared"),
+    (40.31, 46.64, "Clear prices, lovely packaging"),
+    (46.67, 51.36, "Effortless to pay"),
 ]
-END_START, END_TEXT, END_CTA = 61.6, 64.86, 69.6
+END_START, END_TEXT, END_CTA = 55.98, 58.96, 63.27
 
 cap_html, cap_js = [], []
 for gi, g in enumerate(groups):
@@ -95,7 +97,7 @@ page = f"""<!doctype html>
       <video id="base" class="clip" src="assets/base_final.mp4" muted playsinline
         data-start="0" data-duration="{DUR}" data-track-index="0"></video>
 
-      <div id="hook" class="clip" data-start="0" data-duration="5.067" data-track-index="1">
+      <div id="hook" class="clip" data-start="0" data-duration="{HOOK}" data-track-index="1">
         <div id="hook-shade"></div>
         <div id="hook-box"><div class="kicker">Customer experience, unpacked</div><div class="big">A marketing<br />lesson from a<br /><span class="pink">cake shed</span></div></div>
       </div>
@@ -121,7 +123,7 @@ page = f"""<!doctype html>
       // Gancho
       tl.fromTo("#hook-shade", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, 0);
       tl.fromTo("#hook-box", {{ y: 40, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }}, 0.1);
-      tl.to("#hook", {{ opacity: 0, duration: 0.2, ease: "power2.in" }}, 4.867);
+      tl.to("#hook", {{ opacity: 0, duration: 0.2, ease: "power2.in" }}, {HOOK - 0.2:.3f});
 
       // Rótulos de marketing
 {chr(10).join(les_js)}

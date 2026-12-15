@@ -13,20 +13,19 @@ MI = "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
 
 # Cortes casados com a voz (tempos da narração já sem pausas)
 #   (rótulo, tipo, arquivo, início no clipe, duração no clipe, início no vídeo, fim no vídeo)
-SHOTS = [
-    ("gancho-foto",  "foto",  B + "26487.jpg",            0,    0,     0.000,  5.067),
-    ("placa-carro",  "video", "limpo/27021_limpo.mp4",    1.60, 0.60,  5.067,  6.567),  # TikTok da Flora's Bakes
-    ("placas",       "video", "limpo/27007_limpo.mp4",    0.0,  2.833, 6.567,  9.700),
-    ("chegada",      "video", B + "26479.mp4",            0.0,  8.70,  9.700, 24.150),
-    ("natal",        "video", B + "26480.mp4",            0.0,  5.00, 24.150, 32.050),
-    ("foto-poltrona","foto2", B + "26487.jpg",            0,    0,    32.050, 40.050),
-    ("porta-shed",   "video", "limpo/27021_limpo.mp4",    0.03, 0.94, 40.050, 42.000),  # "Then the cakes"
-    ("carrot-cake",  "video", B + "26490.mp4",            2.8,  2.30, 42.000, 44.300),
-    ("blondie",      "video", B + "26489.mp4",            0.0,  8.60, 44.300, 54.000),
-    ("take-a-bag",   "video", "limpo/27021_limpo.mp4",    1.03, 0.50, 54.000, 55.100),  # "grab a bag"
-    ("blondie-2",    "video", B + "26489.mp4",            8.9,  1.40, 55.100, 56.500),
-    ("natal-2",      "video", B + "26480.mp4",            5.0,  3.10, 56.500, 61.600),
-    ("final",        "still", B + "26489.mp4",            9.0,  0,    61.600, 73.000),
+SHOTS = [  # v3: narração 1.1x; placa no "there are signs"; sem foto no começo
+    ("gancho-blondie","video", B + "26489.mp4",            6.3,  4.00,  0.000,  4.620),
+    ("chegada",       "video", B + "26479.mp4",            0.0,  8.70,  4.620, 17.470),
+    ("placas",        "placa", "limpo/27007_limpo.mp4",    0.0,  1.75, 17.470, 22.020),  # corta antes de virar p/ a rua
+    ("natal",         "video", B + "26480.mp4",            0.0,  5.00, 22.020, 29.160),
+    ("foto-poltrona", "foto2", B + "26487.jpg",            0,    0,    29.160, 36.440),
+    ("porta-shed",    "video", "limpo/27021_limpo.mp4",    0.03, 0.94, 36.440, 37.870),  # "Then the cakes"
+    ("carrot-cake",   "video", B + "26490.mp4",            2.8,  2.30, 37.870, 40.310),
+    ("blondie",       "video", B + "26489.mp4",            0.0,  6.30, 40.310, 49.150),
+    ("take-a-bag",    "video", "limpo/27021_limpo.mp4",    1.03, 0.50, 49.150, 50.300),  # "grab a bag"
+    ("carrot-sai",    "video", B + "26490.mp4",            5.1,  1.30, 50.300, 51.400),  # "off you go"
+    ("natal-2",       "video", B + "26480.mp4",            5.0,  3.10, 51.400, 55.980),
+    ("final",         "still", B + "26480.mp4",            7.9,  0,    55.980, 66.500),
 ]
 
 def is_hlg(p):
@@ -59,6 +58,14 @@ def build(i, shot):
         vf = (f"scale=2160:3840,zoompan=z='1+0.06*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
               f"d={n}:s=1080x1920:fps={FPS},format=yuv420p")
         cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", png, "-vf", vf, "-frames:v", str(n)] + enc + [out]
+    elif kind == "placa":
+        slow_n = round(3.0 * FPS)
+        stretch = 3.0 / raw
+        vf = (f"fps={FPS},setpts={stretch:.4f}*PTS,{MI}fps={FPS},tpad=stop_mode=clone:stop_duration={(n - slow_n) / FPS + 0.5:.3f},"
+              f"scale=1296:2304,zoompan=z='1+0.12*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps={FPS},"
+              f"{GRADE},format=yuv420p")
+        cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-t", f"{raw:.3f}", "-i", src, "-an",
+               "-vf", vf, "-frames:v", str(n)] + enc + [out]
     else:
         stretch = (n / FPS) / raw
         tm = TONEMAP if is_hlg(src) else ""
@@ -73,7 +80,7 @@ def build(i, shot):
 
 os.makedirs("seg_final", exist_ok=True)
 # os mais lentos (interpolação) primeiro
-ordem = sorted(range(len(SHOTS)), key=lambda i: -(SHOTS[i][6] - SHOTS[i][5]) * (SHOTS[i][1] == "video"))
+ordem = sorted(range(len(SHOTS)), key=lambda i: -(SHOTS[i][6] - SHOTS[i][5]) * (SHOTS[i][1] in ("video", "placa")))
 with ThreadPoolExecutor(4) as ex:
     list(ex.map(lambda i: build(i, SHOTS[i]), ordem))
 
@@ -81,7 +88,7 @@ open("seg_final/lista.txt", "w").write("\n".join(f"file '{i:02d}.mp4'" for i in 
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "seg_final/lista.txt",
                 "-c:v", "libx264", "-crf", "16", "-g", "30", "-pix_fmt", "yuv420p",
                 "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
-                "-movflags", "+faststart", "base_final.mp4"], check=True)
+                "-movflags", "+faststart", "base_final.mp4"], check=True)  # v3
 json.dump({"total": SHOTS[-1][6], "cuts": [{"shot": s[0], "start": s[5], "end": s[6]} for s in SHOTS]},
           open("cortes_final.json", "w"), indent=1)
 print("pronto base_final.mp4")
