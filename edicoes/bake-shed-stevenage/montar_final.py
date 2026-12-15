@@ -14,15 +14,19 @@ MI = "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
 # Cortes casados com a voz (tempos da narração já sem pausas)
 #   (rótulo, tipo, arquivo, início no clipe, duração no clipe, início no vídeo, fim no vídeo)
 SHOTS = [
-    ("gancho-foto",  "foto",  B + "26487.jpg",            0,   0,    0.000,  5.067),
-    ("placas",       "video", "limpo/27007_limpo.mp4",    0.0, 2.833, 5.067,  9.700),
-    ("chegada",      "video", B + "26479.mp4",            0.0, 8.70,  9.700, 24.150),
-    ("natal",        "video", B + "26480.mp4",            0.0, 5.00, 24.150, 32.050),
-    ("foto-poltrona","foto2", B + "26487.jpg",            0,   0,   32.050, 40.050),
-    ("carrot-cake",  "video", B + "26490.mp4",            1.5, 4.25, 40.050, 44.300),
-    ("blondie",      "video", B + "26489.mp4",            0.0, 10.30, 44.300, 56.500),
-    ("natal-2",      "video", B + "26480.mp4",            5.0, 3.10, 56.500, 61.600),
-    ("final",        "still", B + "26489.mp4",            9.0, 0,   61.600, 73.000),
+    ("gancho-foto",  "foto",  B + "26487.jpg",            0,    0,     0.000,  5.067),
+    ("placa-carro",  "video", "limpo/27021_limpo.mp4",    1.60, 0.60,  5.067,  6.567),  # TikTok da Flora's Bakes
+    ("placas",       "video", "limpo/27007_limpo.mp4",    0.0,  2.833, 6.567,  9.700),
+    ("chegada",      "video", B + "26479.mp4",            0.0,  8.70,  9.700, 24.150),
+    ("natal",        "video", B + "26480.mp4",            0.0,  5.00, 24.150, 32.050),
+    ("foto-poltrona","foto2", B + "26487.jpg",            0,    0,    32.050, 40.050),
+    ("porta-shed",   "video", "limpo/27021_limpo.mp4",    0.03, 0.94, 40.050, 42.000),  # "Then the cakes"
+    ("carrot-cake",  "video", B + "26490.mp4",            2.8,  2.30, 42.000, 44.300),
+    ("blondie",      "video", B + "26489.mp4",            0.0,  8.60, 44.300, 54.000),
+    ("take-a-bag",   "video", "limpo/27021_limpo.mp4",    1.03, 0.50, 54.000, 55.100),  # "grab a bag"
+    ("blondie-2",    "video", B + "26489.mp4",            8.9,  1.40, 55.100, 56.500),
+    ("natal-2",      "video", B + "26480.mp4",            5.0,  3.10, 56.500, 61.600),
+    ("final",        "still", B + "26489.mp4",            9.0,  0,    61.600, 73.000),
 ]
 
 def is_hlg(p):
@@ -61,7 +65,7 @@ def build(i, shot):
         slow = f"setpts={stretch:.4f}*PTS," + (MI if stretch > 1.05 else "")
         vf = (f"{tm}fps={FPS},scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
               f"{slow}fps={FPS},tpad=stop_mode=clone:stop_duration=1,{GRADE},format=yuv420p")
-        cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-t", f"{raw + 0.1:.3f}", "-i", src, "-an",
+        cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-t", f"{raw + 0.04:.3f}", "-i", src, "-an",
                "-vf", vf, "-frames:v", str(n)] + enc + [out]
     subprocess.run(cmd, check=True)
     print("ok", label, n, "quadros", flush=True)
