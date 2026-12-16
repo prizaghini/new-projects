@@ -28,7 +28,7 @@ SHOTS = [  # v9: teaser = luzes de Natal + close da fachada do shed; frase-ganch
     ("blondie",       "video", B + "26489.mp4",            0.0,  6.30,   40.992,  49.092),
     ("take-a-bag",    "video", "limpo/27021_limpo.mp4",    1.03, 0.50,   49.092,  49.902),  # "grab a bag"
     ("carrot-sai",    "video", B + "26490.mp4",            5.1,  1.30,   49.902,  51.162),  # "off you go"
-    ("natal-2",       "video", B + "26480.mp4",            0.0,  4.00,   51.162,  55.362),  # v24: mostra o espaço, sem a poltrona vazia
+    ("natal-2",       "video", B + "26480.mp4",            1.0,  5.40,   51.162,  55.362),  # v25: espaço, a poltrona só no fim, com fusão para a foto
     ("final",         "fotofim", B + "26487.jpg",          0,    0,      55.362,  65.267),  # Cilla sentada na poltrona
 ]
 
@@ -43,6 +43,7 @@ def frames(a, b):
 # v4: baixa o vídeo do gancho para o texto (no topo) não cobrir o bolo;
 # o espaço de cima é preenchido com a mesma imagem desfocada e escurecida
 SHIFT = {"gancho-blondie": 560}
+EXTRA = {"natal-2": 36}   # v25: quadros a mais que continuam em movimento por baixo da fusão para a foto final
 STATIC = {"teaser-shed"}   # v12: sem movimento (o zoom fazia a imagem tremer)
 # v9: close na fachada do shed (recorte central + leve aproximação)
 ZOOM = {"teaser-shed": (675, 1200, 250, 380, 0.0), "chegada-shed": (930, 1653, 150, 130, 0.0)}
@@ -67,7 +68,7 @@ def baixar(out, dy):
 
 def build(i, shot):
     label, kind, src, ss, raw, t0, t1 = shot
-    n = frames(t0, t1)
+    n = frames(t0, t1) + EXTRA.get(label, 0)
     out = f"seg_final/{i:02d}.mp4"
     enc = ["-c:v", "libx264", "-crf", "16", "-r", str(FPS), "-pix_fmt", "yuv420p"]
     if kind in ("foto", "foto2"):
@@ -81,13 +82,12 @@ def build(i, shot):
         prev = f"seg_final/{i-1:02d}.mp4"
         while not os.path.exists(prev + ".ok"):
             import time; time.sleep(2)
-        last = f"seg_final/{i:02d}_vazia.png"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-sseof", "-0.1", "-i", prev, "-frames:v", "1", "-update", "1", last], check=True)
+        cauda = f"seg_final/{i-1:02d}_cauda.mp4"   # v25: o plano anterior continua andando enquanto some
         fc = (f"[0:v]scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,"
               f"zoompan=z='1+0.06*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s=1080x1920:fps={FPS},{GRADE},format=yuva420p[foto];"
-              f"[1:v]format=yuva420p,fade=t=out:st=0.4:d=0.9:alpha=1[vazia];"
+              f"[1:v]format=yuva420p,fade=t=out:st=0.0:d=1.2:alpha=1[vazia];"
               f"[foto][vazia]overlay=0:0:shortest=0:eof_action=pass,format=yuv420p[v]")
-        cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", src, "-loop", "1", "-t", "1.5", "-i", last,
+        cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", src, "-i", cauda,
                "-filter_complex", fc, "-map", "[v]", "-frames:v", str(n)] + enc + [out]
     elif kind == "still":
         # quadro final do "Thank you", com um zoom bem lento por baixo do cartão
@@ -125,6 +125,11 @@ def build(i, shot):
     if os.path.exists(out.replace(".mp4", "_pre.mp4")):
         os.remove(out.replace(".mp4", "_pre.mp4"))
     igualar(out)
+    if label in EXTRA:   # separa: n quadros no plano, o resto vira a "cauda" da fusão
+        longo = out.replace(".mp4", "_longo.mp4"); os.replace(out, longo)
+        k = n - EXTRA[label]
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", longo, "-vf", f"trim=end_frame={k}", "-frames:v", str(k)] + enc + [out], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", longo, "-vf", f"trim=start_frame={k},setpts=PTS-STARTPTS"] + enc + [out.replace(".mp4", "_cauda.mp4")], check=True)
     open(out + ".ok", "w").close()
     print("ok", label, n, "quadros", flush=True)
     return out
