@@ -17,8 +17,13 @@
    "end": 8.272
   },
   {
-   "shot": "chegada",
+   "shot": "chegada-shed",
    "start": 8.272,
+   "end": 16.555
+  },
+  {
+   "shot": "chegada-longe",
+   "start": 16.555,
    "end": 20.062
   },
   {
