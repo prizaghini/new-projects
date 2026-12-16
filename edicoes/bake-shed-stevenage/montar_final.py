@@ -13,20 +13,19 @@ MI = "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
 
 # Cortes casados com a voz (tempos da narração já sem pausas)
 #   (rótulo, tipo, arquivo, início no clipe, duração no clipe, início no vídeo, fim no vídeo)
-SHOTS = [  # v3: narração 1.1x; placa no "there are signs"; sem foto no começo
-    ("gancho-blondie","video", B + "26489.mp4",            6.3,  4.00,  0.000,  4.620),
-    ("chegada",       "video", B + "26479.mp4",            0.0,  8.70,  4.620, 17.470),
-    ("placa-carro",   "video", "limpo/27021_limpo.mp4",    1.60, 0.60, 17.470, 18.970),  # v5: segunda placa (vista do carro)
-    ("placas",        "placa", "limpo/27007_limpo.mp4",    0.0,  1.75, 18.970, 22.020),  # corta antes de virar p/ a rua
-    ("natal",         "video", B + "26480.mp4",            0.0,  5.00, 22.020, 29.160),
-    ("foto-poltrona", "foto2", B + "26487.jpg",            0,    0,    29.160, 36.440),
-    ("porta-shed",    "video", "limpo/27021_limpo.mp4",    0.03, 0.94, 36.440, 37.870),  # "Then the cakes"
-    ("carrot-cake",   "video", B + "26490.mp4",            2.8,  2.30, 37.870, 40.310),
-    ("blondie",       "video", B + "26489.mp4",            0.0,  6.30, 40.310, 49.150),
-    ("take-a-bag",    "video", "limpo/27021_limpo.mp4",    1.03, 0.50, 49.150, 50.300),  # "grab a bag"
-    ("carrot-sai",    "video", B + "26490.mp4",            5.1,  1.30, 50.300, 51.400),  # "off you go"
-    ("natal-2",       "video", B + "26480.mp4",            5.0,  3.10, 51.400, 55.980),
-    ("final",         "still", B + "26480.mp4",            7.9,  0,    55.980, 66.500),
+SHOTS = [  # v6: narração 1.2x; só a placa nítida; final = poltrona vazia -> foto da Cilla sentada
+    ("gancho-blondie","video", B + "26489.mp4",            6.3,  4.00,  0.000,  4.230),
+    ("chegada",       "video", B + "26479.mp4",            0.0,  8.70,  4.230, 16.020),
+    ("placas",        "placa", "limpo/27007_limpo.mp4",    0.0,  1.75, 16.020, 20.180),  # corta antes de virar p/ a rua
+    ("natal",         "video", B + "26480.mp4",            0.0,  5.00, 20.180, 26.730),
+    ("foto-poltrona", "foto2", B + "26487.jpg",            0,    0,    26.730, 33.400),
+    ("porta-shed",    "video", "limpo/27021_limpo.mp4",    0.03, 0.94, 33.400, 34.720),  # "Then the cakes"
+    ("carrot-cake",   "video", B + "26490.mp4",            2.8,  2.25, 34.720, 36.950),
+    ("blondie",       "video", B + "26489.mp4",            0.0,  6.30, 36.950, 45.050),
+    ("take-a-bag",    "video", "limpo/27021_limpo.mp4",    1.03, 0.50, 45.050, 45.860),  # "grab a bag"
+    ("carrot-sai",    "video", B + "26490.mp4",            5.1,  1.30, 45.860, 47.120),  # "off you go"
+    ("natal-2",       "video", B + "26480.mp4",            5.0,  3.10, 47.120, 51.320),  # poltrona vazia
+    ("final",         "fotofim", B + "26487.jpg",          0,    0,    51.320, 61.200),  # Cilla sentada na poltrona
 ]
 
 def is_hlg(p):
@@ -63,6 +62,18 @@ def build(i, shot):
         vf = (f"scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,"
               f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='{y}':d={n}:s=1080x1920:fps={FPS},{GRADE},format=yuv420p")
         cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", src, "-vf", vf, "-frames:v", str(n)] + enc + [out]
+    elif kind == "fotofim":
+        prev = f"seg_final/{i-1:02d}.mp4"
+        while not os.path.exists(prev + ".ok"):
+            import time; time.sleep(2)
+        last = f"seg_final/{i:02d}_vazia.png"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-sseof", "-0.1", "-i", prev, "-frames:v", "1", "-update", "1", last], check=True)
+        fc = (f"[0:v]scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,"
+              f"zoompan=z='1+0.06*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s=1080x1920:fps={FPS},{GRADE},format=yuva420p[foto];"
+              f"[1:v]format=yuva420p,fade=t=out:st=0.4:d=0.9:alpha=1[vazia];"
+              f"[foto][vazia]overlay=0:0:shortest=0:eof_action=pass,format=yuv420p[v]")
+        cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", src, "-loop", "1", "-t", "1.5", "-i", last,
+               "-filter_complex", fc, "-map", "[v]", "-frames:v", str(n)] + enc + [out]
     elif kind == "still":
         # quadro final do "Thank you", com um zoom bem lento por baixo do cartão
         tm = TONEMAP if is_hlg(src) else ""
@@ -92,6 +103,7 @@ def build(i, shot):
     subprocess.run(cmd, check=True)
     if label in SHIFT:
         baixar(out, SHIFT[label])
+    open(out + ".ok", "w").close()
     print("ok", label, n, "quadros", flush=True)
     return out
 

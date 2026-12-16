@@ -2,20 +2,20 @@
 rótulos de marketing e cartão final, cronometrados pela voz."""
 import json, html
 
-DUR = 66.5          # v3: narração 1.1x mais rápida
-HOOK = 4.62
+DUR = 61.2          # v6: narração 1.2x mais rápida
+HOOK = 4.23
 CAPTIONS = False    # v3: Cilla pediu sem legenda
 groups = json.load(open("voz/legenda.json")) if CAPTIONS else []
 
 LESSONS = [  # (início, fim, texto)
-    (8.82, 13.65, "Word of mouth, online"),
-    (17.47, 22.02, "Easy to find"),
-    (22.02, 29.14, "Something to do, not just buy"),
-    (32.62, 36.41, "Made to be shared"),
-    (40.31, 46.64, "Clear prices, lovely packaging"),
-    (46.67, 51.36, "Effortless to pay"),
+    (8.08, 12.52, "Word of mouth, online"),
+    (16.02, 20.18, "Easy to find"),
+    (20.18, 26.70, "Something to do, not just buy"),
+    (29.90, 33.37, "Made to be shared"),
+    (36.95, 42.75, "Clear prices, lovely packaging"),
+    (42.78, 47.08, "Effortless to pay"),
 ]
-END_START, END_TEXT, END_CTA = 55.98, 58.96, 63.27
+END_START, END_TEXT, END_CTA = 52.70, 54.05, 57.90  # foto limpa 51.32-52.70
 
 cap_html, cap_js = [], []
 for gi, g in enumerate(groups):
@@ -83,8 +83,9 @@ page = f"""<!doctype html>
 
       /* Final */
       #end {{ position: absolute; inset: 0; }}
-      #end-shade {{ position: absolute; inset: 0; background: rgba(20,10,30,0.55); }}
-      #end-box {{ position: absolute; left: 80px; top: 520px; width: 920px; text-align: center; }}
+      #end-shade {{ position: absolute; inset: 0;  /* v6: só escurece o topo, para o rosto da Cilla ficar limpo */
+        background: linear-gradient(180deg, rgba(20,10,30,0.82) 0%, rgba(20,10,30,0.6) 30%, rgba(20,10,30,0) 52%); }}
+      #end-box {{ position: absolute; left: 80px; top: 150px; width: 920px; text-align: center; }}
       .kicker {{ display: inline-block; background: var(--grad); color: #fff; font-weight: 800; font-size: 34px;
         letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 24px; border-radius: 30px; margin-bottom: 22px;
         text-shadow: 0 1px 6px rgba(40,20,80,0.45); }}

@@ -1,70 +1,65 @@
 {
- "total": 66.5,
+ "total": 61.2,
  "cuts": [
   {
    "shot": "gancho-blondie",
    "start": 0.0,
-   "end": 4.62
+   "end": 4.23
   },
   {
    "shot": "chegada",
-   "start": 4.62,
-   "end": 17.47
-  },
-  {
-   "shot": "placa-carro",
-   "start": 17.47,
-   "end": 18.97
+   "start": 4.23,
+   "end": 16.02
   },
   {
    "shot": "placas",
-   "start": 18.97,
-   "end": 22.02
+   "start": 16.02,
+   "end": 20.18
   },
   {
    "shot": "natal",
-   "start": 22.02,
-   "end": 29.16
+   "start": 20.18,
+   "end": 26.73
   },
   {
    "shot": "foto-poltrona",
-   "start": 29.16,
-   "end": 36.44
+   "start": 26.73,
+   "end": 33.4
   },
   {
    "shot": "porta-shed",
-   "start": 36.44,
-   "end": 37.87
+   "start": 33.4,
+   "end": 34.72
   },
   {
    "shot": "carrot-cake",
-   "start": 37.87,
-   "end": 40.31
+   "start": 34.72,
+   "end": 36.95
   },
   {
    "shot": "blondie",
-   "start": 40.31,
-   "end": 49.15
+   "start": 36.95,
+   "end": 45.05
   },
   {
    "shot": "take-a-bag",
-   "start": 49.15,
-   "end": 50.3
+   "start": 45.05,
+   "end": 45.86
   },
   {
    "shot": "carrot-sai",
-   "start": 50.3,
-   "end": 51.4
+   "start": 45.86,
+   "end": 47.12
   },
   {
    "shot": "natal-2",
-   "start": 51.4,
-   "end": 55.98
+   "start": 47.12,
+   "end": 51.32
   },
   {
    "shot": "final",
-   "start": 55.98,
-   "end": 66.5
+   "start": 51.32,
+   "end": 61.2
   }
  ]
 }
