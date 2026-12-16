@@ -2,20 +2,21 @@
 rótulos de marketing e cartão final, cronometrados pela voz."""
 import json, html
 
-DUR = 61.2          # v6: narração 1.2x mais rápida
-HOOK = 4.23
+DUR = 64.6          # v7: frase-gancho nova + narração 1.2x
+OFF = 3.375         # tudo depois da frase-gancho foi empurrado
+HOOK = 4.23 + OFF
 CAPTIONS = False    # v3: Cilla pediu sem legenda
 groups = json.load(open("voz/legenda.json")) if CAPTIONS else []
 
 LESSONS = [  # (início, fim, texto)
-    (8.08, 12.52, "Word of mouth, online"),
-    (16.02, 20.18, "Easy to find"),
-    (20.18, 26.70, "Something to do, not just buy"),
-    (29.90, 33.37, "Made to be shared"),
-    (36.95, 42.75, "Clear prices, lovely packaging"),
-    (42.78, 47.08, "Effortless to pay"),
+    (8.08 + OFF, 12.52 + OFF, "Word of mouth, online"),
+    (16.02 + OFF, 20.18 + OFF, "Easy to find"),
+    (20.18 + OFF, 26.70 + OFF, "Something to do, not just buy"),
+    (29.90 + OFF, 33.37 + OFF, "Made to be shared"),
+    (36.95 + OFF, 42.75 + OFF, "Clear prices, lovely packaging"),
+    (42.78 + OFF, 47.08 + OFF, "Effortless to pay"),
 ]
-END_START, END_TEXT, END_CTA = 52.70, 54.05, 57.90  # foto limpa 51.32-52.70
+END_START, END_TEXT, END_CTA = 52.70 + OFF, 54.05 + OFF, 57.90 + OFF  # foto limpa 51.32-52.70
 
 cap_html, cap_js = [], []
 for gi, g in enumerate(groups):
@@ -100,7 +101,7 @@ page = f"""<!doctype html>
 
       <div id="hook" class="clip" data-start="0" data-duration="{HOOK}" data-track-index="1">
         <div id="hook-shade"></div>
-        <div id="hook-box"><div class="kicker">Customer experience, unpacked</div><div class="big">A marketing<br />lesson from a<br /><span class="pink">cake shed</span></div></div>
+        <div id="hook-box"><div class="kicker">Customer experience, unpacked</div><div class="big" id="hb1">Small<br />business<br /><span class="pink">owner?</span></div><div class="big" id="hb2" style="position:absolute;left:0;top:60px;opacity:0">A marketing<br />lesson from a<br /><span class="pink">cake shed</span></div></div>
       </div>
 
 {chr(10).join(les_html)}
@@ -125,6 +126,9 @@ page = f"""<!doctype html>
       tl.fromTo("#hook-shade", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, 0);
       tl.fromTo("#hook-box", {{ y: 40, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }}, 0.1);
       tl.to("#hook", {{ opacity: 0, duration: 0.2, ease: "power2.in" }}, {HOOK - 0.2:.3f});
+      tl.fromTo("#hb1", {{ scale: 1.08 }}, {{ scale: 1, duration: 0.4, ease: "power3.out" }}, 0.1);
+      tl.to("#hb1", {{ opacity: 0, duration: 0.15 }}, {OFF - 0.15:.3f});
+      tl.fromTo("#hb2", {{ y: 30, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }}, {OFF:.3f});
 
       // Rótulos de marketing
 {chr(10).join(les_js)}

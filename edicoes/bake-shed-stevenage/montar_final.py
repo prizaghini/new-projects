@@ -13,19 +13,23 @@ MI = "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
 
 # Cortes casados com a voz (tempos da narração já sem pausas)
 #   (rótulo, tipo, arquivo, início no clipe, duração no clipe, início no vídeo, fim no vídeo)
-SHOTS = [  # v6: narração 1.2x; só a placa nítida; final = poltrona vazia -> foto da Cilla sentada
-    ("gancho-blondie","video", B + "26489.mp4",            6.3,  4.00,  0.000,  4.230),
-    ("chegada",       "video", B + "26479.mp4",            0.0,  8.70,  4.230, 16.020),
-    ("placas",        "placa", "limpo/27007_limpo.mp4",    0.0,  1.75, 16.020, 20.180),  # corta antes de virar p/ a rua
-    ("natal",         "video", B + "26480.mp4",            0.0,  5.00, 20.180, 26.730),
-    ("foto-poltrona", "foto2", B + "26487.jpg",            0,    0,    26.730, 33.400),
-    ("porta-shed",    "video", "limpo/27021_limpo.mp4",    0.03, 0.94, 33.400, 34.720),  # "Then the cakes"
-    ("carrot-cake",   "video", B + "26490.mp4",            2.8,  2.25, 34.720, 36.950),
-    ("blondie",       "video", B + "26489.mp4",            0.0,  6.30, 36.950, 45.050),
-    ("take-a-bag",    "video", "limpo/27021_limpo.mp4",    1.03, 0.50, 45.050, 45.860),  # "grab a bag"
-    ("carrot-sai",    "video", B + "26490.mp4",            5.1,  1.30, 45.860, 47.120),  # "off you go"
-    ("natal-2",       "video", B + "26480.mp4",            5.0,  3.10, 47.120, 51.320),  # poltrona vazia
-    ("final",         "fotofim", B + "26487.jpg",          0,    0,    51.320, 61.200),  # Cilla sentada na poltrona
+SHOTS = [  # v7: frase-gancho nova no começo (teaser rápido) + tudo empurrado 3.375 s
+    ("teaser-natal",  "video", B + "26480.mp4",            2.0,  0.840,  0.000,  0.840),
+    ("teaser-blondie","video", B + "26489.mp4",            8.0,  0.850,  0.840,  1.690),
+    ("teaser-shed",   "video", B + "26479.mp4",            0.2,  0.840,  1.690,  2.530),
+    ("teaser-poltrona","video", B + "26480.mp4",           4.6,  0.845,  2.530,  3.375),
+    ("gancho-blondie","video", B + "26489.mp4",            6.3,  4.00,    3.375,   7.605),
+    ("chegada",       "video", B + "26479.mp4",            0.0,  8.70,    7.605,  19.395),
+    ("placas",        "placa", "limpo/27007_limpo.mp4",    0.0,  1.75,  19.395,  23.555),  # corta antes de virar p/ a rua
+    ("natal",         "video", B + "26480.mp4",            0.0,  5.00,  23.555,  30.105),
+    ("foto-poltrona", "foto2", B + "26487.jpg",            0,    0,     30.105,  36.775),
+    ("porta-shed",    "video", "limpo/27021_limpo.mp4",    0.03, 0.94,  36.775,  38.095),  # "Then the cakes"
+    ("carrot-cake",   "video", B + "26490.mp4",            2.8,  2.25,  38.095,  40.325),
+    ("blondie",       "video", B + "26489.mp4",            0.0,  6.30,  40.325,  48.425),
+    ("take-a-bag",    "video", "limpo/27021_limpo.mp4",    1.03, 0.50,  48.425,  49.235),  # "grab a bag"
+    ("carrot-sai",    "video", B + "26490.mp4",            5.1,  1.30,  49.235,  50.495),  # "off you go"
+    ("natal-2",       "video", B + "26480.mp4",            5.0,  3.10,  50.495,  54.695),  # poltrona vazia
+    ("final",         "fotofim", B + "26487.jpg",          0,    0,     54.695,  64.600),  # Cilla sentada na poltrona
 ]
 
 def is_hlg(p):
