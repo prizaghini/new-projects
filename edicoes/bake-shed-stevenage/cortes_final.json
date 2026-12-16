@@ -19,11 +19,16 @@
   {
    "shot": "chegada-shed",
    "start": 8.272,
-   "end": 16.555
+   "end": 11.0
+  },
+  {
+   "shot": "tiktok-porta",
+   "start": 11.0,
+   "end": 13.6
   },
   {
    "shot": "chegada-longe",
-   "start": 16.555,
+   "start": 13.6,
    "end": 20.062
   },
   {
@@ -42,7 +47,7 @@
    "end": 37.442
   },
   {
-   "shot": "porta-shed",
+   "shot": "prateleira",
    "start": 37.442,
    "end": 38.762
   },

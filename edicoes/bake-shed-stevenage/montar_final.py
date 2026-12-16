@@ -17,12 +17,13 @@ SHOTS = [  # v9: teaser = luzes de Natal + close da fachada do shed; frase-ganch
     ("teaser-natal",  "video", B + "26480.mp4",            2.0,  1.800,  0.000,  1.800),
     ("teaser-shed",   "still", B + "26479.mp4",            5.8,  0,      1.800,  4.042),  # v10: quadro reto da fachada (câmera nivelada), com aproximação lenta
     ("gancho-blondie","video", B + "26489.mp4",            6.3,  4.00,      4.042,   8.272),
-    ("chegada-shed",  "video", B + "26479.mp4",            5.0,  3.70,      8.272,  16.555),  # v11: "little cake shed" -> o shed primeiro
-    ("chegada-longe", "video", B + "26479.mp4",            0.0,  2.40,     16.555,  20.062),  # "before you even get there" (aparece o Natal)
+    ("chegada-shed",  "video", B + "26479.mp4",            5.0,  2.50,      8.272,  11.000),  # v12: "little cake shed" (curto)
+    ("tiktok-porta",  "video", "limpo/27021_limpo.mp4",    0.03, 0.94,     11.000,  13.600),  # "I saw it on TikTok"
+    ("chegada-longe", "video", B + "26479.mp4",            0.0,  4.00,     13.600,  20.062),  # "before you even get there" (aparece o Natal)
     ("placas",        "placa", "limpo/27007_limpo.mp4",    0.0,  1.75,   20.062,  24.222),  # corta antes de virar p/ a rua
     ("natal",         "video", B + "26480.mp4",            0.0,  5.00,   24.222,  30.772),
     ("foto-poltrona", "foto2", B + "26487.jpg",            0,    0,      30.772,  37.442),
-    ("porta-shed",    "video", "limpo/27021_limpo.mp4",    0.03, 0.94,   37.442,  38.762),  # "Then the cakes"
+    ("prateleira",    "video", B + "26490.mp4",            1.4,  1.32,   37.442,  38.762),  # "Then the cakes" (prateleira de bolos)
     ("carrot-cake",   "video", B + "26490.mp4",            2.8,  2.25,   38.762,  40.992),
     ("blondie",       "video", B + "26489.mp4",            0.0,  6.30,   40.992,  49.092),
     ("take-a-bag",    "video", "limpo/27021_limpo.mp4",    1.03, 0.50,   49.092,  49.902),  # "grab a bag"
@@ -42,8 +43,9 @@ def frames(a, b):
 # v4: baixa o vídeo do gancho para o texto (no topo) não cobrir o bolo;
 # o espaço de cima é preenchido com a mesma imagem desfocada e escurecida
 SHIFT = {"gancho-blondie": 560}
+STATIC = {"teaser-shed"}   # v12: sem movimento (o zoom fazia a imagem tremer)
 # v9: close na fachada do shed (recorte central + leve aproximação)
-ZOOM = {"teaser-shed": (675, 1200, 250, 380, 0.08), "chegada-shed": (930, 1653, 150, 130, 0.0)}
+ZOOM = {"teaser-shed": (675, 1200, 250, 380, 0.0), "chegada-shed": (930, 1653, 150, 130, 0.0)}
 
 def aproximar(out, w, h, x, y, push):
     tmp = out.replace(".mp4", "_largo.mp4")
@@ -94,7 +96,8 @@ def build(i, shot):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-i", src, "-vf",
                         f"{tm}scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,{GRADE}",
                         "-frames:v", "1", png], check=True)
-        vf = (f"scale=2160:3840,zoompan=z='1+0.06*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+        zz = "1" if label in STATIC else f"1+0.06*on/{n}"
+        vf = (f"scale=2160:3840,zoompan=z='{zz}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
               f"d={n}:s=1080x1920:fps={FPS},format=yuv420p")
         cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", png, "-vf", vf, "-frames:v", str(n)] + enc + [out]
     elif kind == "placa":
