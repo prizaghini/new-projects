@@ -16,7 +16,8 @@ MI = "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
 SHOTS = [  # v3: narração 1.1x; placa no "there are signs"; sem foto no começo
     ("gancho-blondie","video", B + "26489.mp4",            6.3,  4.00,  0.000,  4.620),
     ("chegada",       "video", B + "26479.mp4",            0.0,  8.70,  4.620, 17.470),
-    ("placas",        "placa", "limpo/27007_limpo.mp4",    0.0,  1.75, 17.470, 22.020),  # corta antes de virar p/ a rua
+    ("placa-carro",   "video", "limpo/27021_limpo.mp4",    1.60, 0.60, 17.470, 18.970),  # v5: segunda placa (vista do carro)
+    ("placas",        "placa", "limpo/27007_limpo.mp4",    0.0,  1.75, 18.970, 22.020),  # corta antes de virar p/ a rua
     ("natal",         "video", B + "26480.mp4",            0.0,  5.00, 22.020, 29.160),
     ("foto-poltrona", "foto2", B + "26487.jpg",            0,    0,    29.160, 36.440),
     ("porta-shed",    "video", "limpo/27021_limpo.mp4",    0.03, 0.94, 36.440, 37.870),  # "Then the cakes"
@@ -73,8 +74,8 @@ def build(i, shot):
               f"d={n}:s=1080x1920:fps={FPS},format=yuv420p")
         cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", png, "-vf", vf, "-frames:v", str(n)] + enc + [out]
     elif kind == "placa":
-        slow_n = round(3.0 * FPS)
-        stretch = 3.0 / raw
+        slow_n = round(min(3.0, n / FPS - 0.6) * FPS)
+        stretch = (slow_n / FPS) / raw
         vf = (f"fps={FPS},setpts={stretch:.4f}*PTS,{MI}fps={FPS},tpad=stop_mode=clone:stop_duration={(n - slow_n) / FPS + 0.5:.3f},"
               f"scale=1296:2304,zoompan=z='1+0.12*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps={FPS},"
               f"{GRADE},format=yuv420p")
@@ -99,7 +100,7 @@ os.makedirs("seg_final", exist_ok=True)
 ordem = sorted(range(len(SHOTS)), key=lambda i: -(SHOTS[i][6] - SHOTS[i][5]) * (SHOTS[i][1] in ("video", "placa")))
 ONLY = os.environ.get("ONLY")   # reconstrói só um plano (ex.: ONLY=gancho-blondie)
 if ONLY:
-    ordem = [i for i in ordem if SHOTS[i][0] == ONLY]
+    ordem = [i for i in ordem if SHOTS[i][0] in ONLY.split(",")]
 with ThreadPoolExecutor(4) as ex:
     list(ex.map(lambda i: build(i, SHOTS[i]), ordem))
 
