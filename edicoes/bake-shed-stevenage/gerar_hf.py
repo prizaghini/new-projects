@@ -134,8 +134,8 @@ page = f"""<!doctype html>
 {chr(10).join(les_js)}
 
       // Final
-      tl.fromTo("#end-shade", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4 }}, {END_START});
-      tl.fromTo("#end-kick", {{ y: 20, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.35, ease: "back.out(2)" }}, {END_START + 0.1});
+      tl.fromTo("#end-shade", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5 }}, {END_TEXT - 0.2});  // v22: tudo entra junto
+      tl.fromTo("#end-kick", {{ y: 20, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }}, {END_TEXT});
       tl.fromTo("#end-big", {{ scale: 0.92, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" }}, {END_TEXT});
       tl.fromTo("#cta", {{ y: 20, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.35, ease: "back.out(2)" }}, {END_CTA});
       tl.fromTo("#fade-out", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.8, ease: "power1.in" }}, {DUR - 0.8:.3f});
