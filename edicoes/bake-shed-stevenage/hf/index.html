@@ -54,32 +54,32 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="64.6" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="65.267" data-width="1080" data-height="1920">
       <video id="base" class="clip" src="assets/base_final.mp4" muted playsinline
-        data-start="0" data-duration="64.6" data-track-index="0"></video>
+        data-start="0" data-duration="65.267" data-track-index="0"></video>
 
-      <div id="hook" class="clip" data-start="0" data-duration="7.605" data-track-index="1">
+      <div id="hook" class="clip" data-start="0" data-duration="8.272" data-track-index="1">
         <div id="hook-shade"></div>
         <div id="hook-box"><div class="kicker">Customer experience, unpacked</div><div class="big" id="hb1">Small<br />business<br /><span class="pink">owner?</span></div><div class="big" id="hb2" style="position:absolute;left:0;top:60px;opacity:0">A marketing<br />lesson from a<br /><span class="pink">cake shed</span></div></div>
       </div>
 
-      <div id="l1" class="lesson clip" data-start="11.455" data-duration="4.440" data-track-index="2"><div class="label">Word of mouth, online</div></div>
-      <div id="l2" class="lesson clip" data-start="19.395" data-duration="4.160" data-track-index="2"><div class="label">Easy to find</div></div>
-      <div id="l3" class="lesson clip" data-start="23.555" data-duration="6.520" data-track-index="2"><div class="label">Something to do, not just buy</div></div>
-      <div id="l4" class="lesson clip" data-start="33.275" data-duration="3.470" data-track-index="2"><div class="label">Made to be shared</div></div>
-      <div id="l5" class="lesson clip" data-start="40.325" data-duration="5.800" data-track-index="2"><div class="label">Clear prices, lovely packaging</div></div>
-      <div id="l6" class="lesson clip" data-start="46.155" data-duration="4.300" data-track-index="2"><div class="label">Effortless to pay</div></div>
+      <div id="l1" class="lesson clip" data-start="12.122" data-duration="4.440" data-track-index="2"><div class="label">Word of mouth, online</div></div>
+      <div id="l2" class="lesson clip" data-start="20.061999999999998" data-duration="4.160" data-track-index="2"><div class="label">Easy to find</div></div>
+      <div id="l3" class="lesson clip" data-start="24.222" data-duration="6.520" data-track-index="2"><div class="label">Something to do, not just buy</div></div>
+      <div id="l4" class="lesson clip" data-start="33.942" data-duration="3.470" data-track-index="2"><div class="label">Made to be shared</div></div>
+      <div id="l5" class="lesson clip" data-start="40.992000000000004" data-duration="5.800" data-track-index="2"><div class="label">Clear prices, lovely packaging</div></div>
+      <div id="l6" class="lesson clip" data-start="46.822" data-duration="4.300" data-track-index="2"><div class="label">Effortless to pay</div></div>
 
-      <div id="end" class="clip" data-start="56.075" data-duration="8.525" data-track-index="1">
+      <div id="end" class="clip" data-start="56.742000000000004" data-duration="8.525" data-track-index="1">
         <div id="end-shade"></div>
         <div id="end-box"><div id="end-kick" class="kicker">The lesson</div><div id="end-big" class="big">People buy<br />how you make<br />them <span class="pink">feel</span></div><div id="cta" class="kicker">Save this for later</div></div>
       </div>
 
-      <div id="caps" class="clip" data-start="0" data-duration="64.6" data-track-index="4">
+      <div id="caps" class="clip" data-start="0" data-duration="65.267" data-track-index="4">
 
       </div>
 
-      <div id="fade-out" class="clip" data-start="63.800" data-duration="0.8" data-track-index="6" style="opacity:0"></div>
+      <div id="fade-out" class="clip" data-start="64.467" data-duration="0.8" data-track-index="6" style="opacity:0"></div>
     </div>
 
     <script>
@@ -89,31 +89,31 @@
       // Gancho
       tl.fromTo("#hook-shade", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0);
       tl.fromTo("#hook-box", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.1);
-      tl.to("#hook", { opacity: 0, duration: 0.2, ease: "power2.in" }, 7.405);
+      tl.to("#hook", { opacity: 0, duration: 0.2, ease: "power2.in" }, 8.072);
       tl.fromTo("#hb1", { scale: 1.08 }, { scale: 1, duration: 0.4, ease: "power3.out" }, 0.1);
-      tl.to("#hb1", { opacity: 0, duration: 0.15 }, 3.225);
-      tl.fromTo("#hb2", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 3.375);
+      tl.to("#hb1", { opacity: 0, duration: 0.15 }, 3.892);
+      tl.fromTo("#hb2", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 4.042);
 
       // Rótulos de marketing
-      tl.fromTo("#l1 .label", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 11.455);
-      tl.to("#l1", { y: -20, opacity: 0, duration: 0.2, ease: "power2.in" }, 15.695);
-      tl.fromTo("#l2 .label", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 19.395);
-      tl.to("#l2", { y: -20, opacity: 0, duration: 0.2, ease: "power2.in" }, 23.355);
-      tl.fromTo("#l3 .label", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 23.555);
-      tl.to("#l3", { y: -20, opacity: 0, duration: 0.2, ease: "power2.in" }, 29.875);
-      tl.fromTo("#l4 .label", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 33.275);
-      tl.to("#l4", { y: -20, opacity: 0, duration: 0.2, ease: "power2.in" }, 36.545);
-      tl.fromTo("#l5 .label", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 40.325);
-      tl.to("#l5", { y: -20, opacity: 0, duration: 0.2, ease: "power2.in" }, 45.925);
-      tl.fromTo("#l6 .label", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 46.155);
-      tl.to("#l6", { y: -20, opacity: 0, duration: 0.2, ease: "power2.in" }, 50.255);
+      tl.fromTo("#l1 .label", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 12.122);
+      tl.to("#l1", { y: -20, opacity: 0, duration: 0.2, ease: "power2.in" }, 16.362);
+      tl.fromTo("#l2 .label", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 20.061999999999998);
+      tl.to("#l2", { y: -20, opacity: 0, duration: 0.2, ease: "power2.in" }, 24.022);
+      tl.fromTo("#l3 .label", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 24.222);
+      tl.to("#l3", { y: -20, opacity: 0, duration: 0.2, ease: "power2.in" }, 30.542);
+      tl.fromTo("#l4 .label", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 33.942);
+      tl.to("#l4", { y: -20, opacity: 0, duration: 0.2, ease: "power2.in" }, 37.212);
+      tl.fromTo("#l5 .label", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 40.992000000000004);
+      tl.to("#l5", { y: -20, opacity: 0, duration: 0.2, ease: "power2.in" }, 46.592);
+      tl.fromTo("#l6 .label", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 46.822);
+      tl.to("#l6", { y: -20, opacity: 0, duration: 0.2, ease: "power2.in" }, 50.922);
 
       // Final
-      tl.fromTo("#end-shade", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 56.075);
-      tl.fromTo("#end-kick", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 56.175000000000004);
-      tl.fromTo("#end-big", { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" }, 57.425);
-      tl.fromTo("#cta", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 61.275);
-      tl.fromTo("#fade-out", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.in" }, 63.800);
+      tl.fromTo("#end-shade", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 56.742000000000004);
+      tl.fromTo("#end-kick", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 56.842000000000006);
+      tl.fromTo("#end-big", { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" }, 58.092);
+      tl.fromTo("#cta", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(2)" }, 61.942);
+      tl.fromTo("#fade-out", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power1.in" }, 64.467);
 
       // Legenda (sincronizada com a voz)
 

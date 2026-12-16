@@ -2,8 +2,8 @@
 rótulos de marketing e cartão final, cronometrados pela voz."""
 import json, html
 
-DUR = 64.6          # v7: frase-gancho nova + narração 1.2x
-OFF = 3.375         # tudo depois da frase-gancho foi empurrado
+DUR = 65.267        # v8: frase-gancho na velocidade normal
+OFF = 4.042         # tudo depois da frase-gancho foi empurrado
 HOOK = 4.23 + OFF
 CAPTIONS = False    # v3: Cilla pediu sem legenda
 groups = json.load(open("voz/legenda.json")) if CAPTIONS else []
