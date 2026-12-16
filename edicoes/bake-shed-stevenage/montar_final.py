@@ -13,11 +13,9 @@ MI = "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
 
 # Cortes casados com a voz (tempos da narração já sem pausas)
 #   (rótulo, tipo, arquivo, início no clipe, duração no clipe, início no vídeo, fim no vídeo)
-SHOTS = [  # v8: frase-gancho na velocidade normal; frase-gancho nova no começo (teaser rápido) + tudo empurrado 3.375 s
-    ("teaser-natal",  "video", B + "26480.mp4",            2.0,  1.000,  0.000,  1.000),
-    ("teaser-blondie","video", B + "26489.mp4",            8.0,  1.000,  1.000,  2.000),
-    ("teaser-shed",   "video", B + "26479.mp4",            0.2,  1.000,  2.000,  3.000),
-    ("teaser-poltrona","video", B + "26480.mp4",           4.6,  1.042,  3.000,  4.042),
+SHOTS = [  # v9: teaser = luzes de Natal + close da fachada do shed; frase-gancho na velocidade normal; frase-gancho nova no começo (teaser rápido) + tudo empurrado 3.375 s
+    ("teaser-natal",  "video", B + "26480.mp4",            2.0,  1.800,  0.000,  1.800),
+    ("teaser-shed",   "video", B + "26479.mp4",            6.4,  2.242,  1.800,  4.042),  # "you need to see this cake shed"
     ("gancho-blondie","video", B + "26489.mp4",            6.3,  4.00,      4.042,   8.272),
     ("chegada",       "video", B + "26479.mp4",            0.0,  8.70,      8.272,  20.062),
     ("placas",        "placa", "limpo/27007_limpo.mp4",    0.0,  1.75,   20.062,  24.222),  # corta antes de virar p/ a rua
@@ -43,6 +41,16 @@ def frames(a, b):
 # v4: baixa o vídeo do gancho para o texto (no topo) não cobrir o bolo;
 # o espaço de cima é preenchido com a mesma imagem desfocada e escurecida
 SHIFT = {"gancho-blondie": 560}
+# v9: close na fachada do shed (recorte central + leve aproximação)
+ZOOM = {"teaser-shed": (675, 1200, 202, 380)}
+
+def aproximar(out, w, h, x, y):
+    tmp = out.replace(".mp4", "_largo.mp4")
+    os.replace(out, tmp)
+    vf = (f"crop={w}:{h}:{x}:{y},scale=1296:2304:flags=lanczos,"
+          f"zoompan=z='1+0.08*on/90':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps={FPS},format=yuv420p")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-vf", vf,
+                    "-c:v", "libx264", "-crf", "16", "-r", str(FPS), out], check=True)
 
 def baixar(out, dy):
     tmp = out.replace(".mp4", "_alto.mp4")
@@ -107,6 +115,8 @@ def build(i, shot):
     subprocess.run(cmd, check=True)
     if label in SHIFT:
         baixar(out, SHIFT[label])
+    if label in ZOOM:
+        aproximar(out, *ZOOM[label])
     open(out + ".ok", "w").close()
     print("ok", label, n, "quadros", flush=True)
     return out
