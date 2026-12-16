@@ -28,9 +28,8 @@ SHOTS = [  # v9: teaser = luzes de Natal + close da fachada do shed; frase-ganch
     ("blondie",       "video", B + "26489.mp4",            0.0,  6.30,   40.992,  49.092),
     ("take-a-bag",    "video", "limpo/27021_limpo.mp4",    1.03, 0.50,   49.092,  49.902),  # "grab a bag"
     ("carrot-sai",    "video", B + "26490.mp4",            5.1,  1.30,   49.902,  51.162),  # "off you go"
-    ("natal-2",       "video", B + "26480.mp4",            5.0,  3.10,   51.162,  55.362),  # poltrona vazia
-    ("final",         "fotofim", B + "26487.jpg",          0,    0,      55.362,  58.000),  # Cilla sentada na poltrona
-    ("natal-fim",     "video", B + "26480.mp4",            0.0,  3.80,   58.000,  65.267),  # v23: termina mostrando o espaço
+    ("natal-2",       "video", B + "26480.mp4",            0.0,  4.00,   51.162,  55.362),  # v24: mostra o espaço, sem a poltrona vazia
+    ("final",         "fotofim", B + "26487.jpg",          0,    0,      55.362,  65.267),  # Cilla sentada na poltrona
 ]
 
 def is_hlg(p):
