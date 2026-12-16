@@ -84,9 +84,9 @@ page = f"""<!doctype html>
 
       /* Final */
       #end {{ position: absolute; inset: 0; }}
-      #end-shade {{ position: absolute; inset: 0;  /* v6: só escurece o topo, para o rosto da Cilla ficar limpo */
-        background: linear-gradient(180deg, rgba(20,10,30,0.82) 0%, rgba(20,10,30,0.6) 30%, rgba(20,10,30,0) 52%); }}
-      #end-box {{ position: absolute; left: 80px; top: 150px; width: 920px; text-align: center; }}
+      #end-shade {{ position: absolute; inset: 0;  /* v17: texto no meio, escurece a faixa central */
+        background: linear-gradient(180deg, rgba(20,10,30,0.15) 0%, rgba(20,10,30,0.72) 34%, rgba(20,10,30,0.72) 64%, rgba(20,10,30,0.15) 100%); }}
+      #end-box {{ position: absolute; left: 80px; top: 50%; transform: translateY(-50%); width: 920px; text-align: center; }}
       .kicker {{ display: inline-block; background: var(--grad); color: #fff; font-weight: 800; font-size: 34px;
         letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 24px; border-radius: 30px; margin-bottom: 22px;
         text-shadow: 0 1px 6px rgba(40,20,80,0.45); }}
