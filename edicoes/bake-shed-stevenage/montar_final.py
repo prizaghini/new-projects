@@ -36,6 +36,20 @@ def is_hlg(p):
 def frames(a, b):
     return round(b * FPS) - round(a * FPS)
 
+# v4: baixa o vídeo do gancho para o texto (no topo) não cobrir o bolo;
+# o espaço de cima é preenchido com a mesma imagem desfocada e escurecida
+SHIFT = {"gancho-blondie": 560}
+
+def baixar(out, dy):
+    tmp = out.replace(".mp4", "_alto.mp4")
+    os.replace(out, tmp)
+    fc = (f"[0:v]split=2[a][b];[a]scale=1296:2304,crop=1080:1920,boxblur=40:2,eq=brightness=-0.10[bg];"
+          f"[b]crop=1080:{1920 - dy}:0:0,format=yuva420p,"
+          f"geq=lum='p(X,Y)':cb='p(X,Y)':cr='p(X,Y)':a='if(lt(Y,140),255*Y/140,255)'[fg];"
+          f"[bg][fg]overlay=0:{dy},format=yuv420p[v]")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-filter_complex", fc, "-map", "[v]",
+                    "-c:v", "libx264", "-crf", "16", "-r", str(FPS), out], check=True)
+
 def build(i, shot):
     label, kind, src, ss, raw, t0, t1 = shot
     n = frames(t0, t1)
@@ -75,12 +89,17 @@ def build(i, shot):
         cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-t", f"{raw + 0.04:.3f}", "-i", src, "-an",
                "-vf", vf, "-frames:v", str(n)] + enc + [out]
     subprocess.run(cmd, check=True)
+    if label in SHIFT:
+        baixar(out, SHIFT[label])
     print("ok", label, n, "quadros", flush=True)
     return out
 
 os.makedirs("seg_final", exist_ok=True)
 # os mais lentos (interpolação) primeiro
 ordem = sorted(range(len(SHOTS)), key=lambda i: -(SHOTS[i][6] - SHOTS[i][5]) * (SHOTS[i][1] in ("video", "placa")))
+ONLY = os.environ.get("ONLY")   # reconstrói só um plano (ex.: ONLY=gancho-blondie)
+if ONLY:
+    ordem = [i for i in ordem if SHOTS[i][0] == ONLY]
 with ThreadPoolExecutor(4) as ex:
     list(ex.map(lambda i: build(i, SHOTS[i]), ordem))
 
