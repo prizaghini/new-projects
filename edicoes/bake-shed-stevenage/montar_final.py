@@ -19,7 +19,7 @@ SHOTS = [  # v9: teaser = luzes de Natal + close da fachada do shed; frase-ganch
     ("gancho-blondie","video", B + "26489.mp4",            6.3,  4.00,      4.042,   8.272),
     ("chegada-shed",  "video", B + "26479.mp4",            5.0,  2.50,      8.272,  11.000),  # v12: "little cake shed" (curto)
     ("tiktok-porta",  "video", "limpo/27021_limpo.mp4",    0.03, 0.94,     11.000,  13.600),  # "I saw it on TikTok"
-    ("chegada-longe", "video", B + "26479.mp4",            0.0,  4.00,     13.600,  20.062),  # "before you even get there" (aparece o Natal)
+    ("chegada-longe", "video", B + "26479.mp4",            0.0,  6.46,     13.600,  20.062),  # "before you even get there" (aparece o Natal)
     ("placas",        "placa", "limpo/27007_limpo.mp4",    0.0,  1.75,   20.062,  24.222),  # corta antes de virar p/ a rua
     ("natal",         "video", B + "26480.mp4",            0.0,  5.00,   24.222,  30.772),
     ("foto-poltrona", "foto2", B + "26487.jpg",            0,    0,      30.772,  37.442),
