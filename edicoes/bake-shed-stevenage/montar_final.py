@@ -15,7 +15,7 @@ MI = "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
 #   (rótulo, tipo, arquivo, início no clipe, duração no clipe, início no vídeo, fim no vídeo)
 SHOTS = [  # v9: teaser = luzes de Natal + close da fachada do shed; frase-gancho na velocidade normal; frase-gancho nova no começo (teaser rápido) + tudo empurrado 3.375 s
     ("teaser-natal",  "video", B + "26480.mp4",            2.0,  1.800,  0.000,  1.800),
-    ("teaser-shed",   "video", B + "26479.mp4",            6.4,  2.242,  1.800,  4.042),  # "you need to see this cake shed"
+    ("teaser-shed",   "still", B + "26479.mp4",            5.8,  0,      1.800,  4.042),  # v10: quadro reto da fachada (câmera nivelada), com aproximação lenta
     ("gancho-blondie","video", B + "26489.mp4",            6.3,  4.00,      4.042,   8.272),
     ("chegada",       "video", B + "26479.mp4",            0.0,  8.70,      8.272,  20.062),
     ("placas",        "placa", "limpo/27007_limpo.mp4",    0.0,  1.75,   20.062,  24.222),  # corta antes de virar p/ a rua
@@ -42,7 +42,7 @@ def frames(a, b):
 # o espaço de cima é preenchido com a mesma imagem desfocada e escurecida
 SHIFT = {"gancho-blondie": 560}
 # v9: close na fachada do shed (recorte central + leve aproximação)
-ZOOM = {"teaser-shed": (675, 1200, 202, 380)}
+ZOOM = {"teaser-shed": (675, 1200, 250, 380)}
 
 def aproximar(out, w, h, x, y):
     tmp = out.replace(".mp4", "_largo.mp4")
