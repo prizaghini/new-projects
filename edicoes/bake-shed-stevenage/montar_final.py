@@ -121,6 +121,10 @@ def build(i, shot):
         baixar(out, SHIFT[label])
     if label in ZOOM:
         aproximar(out, *ZOOM[label])
+    from igualar import igualar          # v15: mesma luz/cor em todos os planos
+    if os.path.exists(out.replace(".mp4", "_pre.mp4")):
+        os.remove(out.replace(".mp4", "_pre.mp4"))
+    igualar(out)
     open(out + ".ok", "w").close()
     print("ok", label, n, "quadros", flush=True)
     return out
@@ -128,9 +132,12 @@ def build(i, shot):
 os.makedirs("seg_final", exist_ok=True)
 # os mais lentos (interpolação) primeiro
 ordem = sorted(range(len(SHOTS)), key=lambda i: -(SHOTS[i][6] - SHOTS[i][5]) * (SHOTS[i][1] in ("video", "placa")))
+CONCAT_ONLY = os.environ.get("CONCAT_ONLY")   # só junta os segmentos já prontos
 ONLY = os.environ.get("ONLY")   # reconstrói só um plano (ex.: ONLY=gancho-blondie)
 if ONLY:
     ordem = [i for i in ordem if SHOTS[i][0] in ONLY.split(",")]
+if CONCAT_ONLY:
+    ordem = []
 with ThreadPoolExecutor(4) as ex:
     list(ex.map(lambda i: build(i, SHOTS[i]), ordem))
 
