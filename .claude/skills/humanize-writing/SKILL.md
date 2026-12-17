@@ -128,6 +128,21 @@ their own, and mixing casual and formal tone are *not* reliable signs. Don't add
 or dumb the text down. One "crucial" in a long post is fine; ten patterns together is
 what gives it away.
 
+## Never touch the sign-off
+
+Leave the user's signature block exactly as they wrote it: the divider line and
+everything under it, emoji included. Don't rewrite it, shorten it or flag it. Their
+standard footer is:
+
+```
+- - - - - - - - - -
+
+⚫ Welcome to Treze Media, where I unpack marketing and creative insights, one topic at a time. Follow me so you don't miss the next one, or let's connect if this is your world too!
+```
+
+If a LinkedIn post has no footer, add this one unchanged. Only the post body above the
+divider gets edited.
+
 ## LinkedIn defaults
 
 - Open with the actual point or a concrete moment, not "In today's fast-paced world".
